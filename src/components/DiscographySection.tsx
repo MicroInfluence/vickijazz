@@ -53,8 +53,9 @@ export function DiscographySection() {
           </div>
 
           <p className="max-w-md text-sm leading-relaxed text-[#9d9b95]">
-            Four complete chapters pressed in black, white, and crimson heat. Select any
-            record below to pull the 180g wax from its sleeve and audition the live master.
+            Official VickiJazz releases pressed in obsidian, alabaster, and crimson.
+            Click any track to audition live audio through the studio console &amp; 3D
+            Nocturne, or stream full masters on Spotify &amp; Apple Music.
           </p>
         </div>
 
@@ -269,70 +270,85 @@ export function DiscographySection() {
                   const isRowPlaying = isCurrent && isPlaying;
 
                   return (
-                    <button
+                    <div
                       key={track.id}
-                      id={`track-row-${track.id}`}
-                      type="button"
-                      onClick={() => playTrack(activeAlbum, track)}
-                      className={`group w-full flex items-center justify-between gap-4 py-4.5 px-3 -mx-3 text-left transition-colors cursor-pointer ${
-                        isCurrent
-                          ? "bg-[#121216]"
-                          : "hover:bg-[#0c0c0f]"
+                      className={`group flex items-center justify-between gap-3 px-3 -mx-3 transition-colors ${
+                        isCurrent ? "bg-[#121216]" : "hover:bg-[#0c0c0f]"
                       }`}
                     >
-                      <div className="flex items-center gap-4 min-w-0">
-                        {/* Track Number / Play / Equalizer Indicator */}
-                        <div className="w-8 shrink-0 flex items-center justify-center">
-                          {isRowPlaying ? (
-                            <span className="flex items-end gap-[2px] h-3.5">
-                              <span className="w-[2px] bg-[#e10600] animate-[pulse_0.6s_ease-in-out_infinite] h-full" />
-                              <span className="w-[2px] bg-[#e10600] animate-[pulse_0.85s_ease-in-out_infinite] h-2" />
-                              <span className="w-[2px] bg-[#e10600] animate-[pulse_0.5s_ease-in-out_infinite] h-3" />
-                            </span>
-                          ) : (
-                            <>
-                              <span
-                                className={`font-mono text-xs group-hover:hidden ${
-                                  isCurrent ? "text-[#e10600]" : "text-[#5d5b57]"
-                                }`}
-                              >
-                                {track.number}
+                      <button
+                        id={`track-row-${track.id}`}
+                        type="button"
+                        onClick={() => playTrack(activeAlbum, track)}
+                        className="flex flex-1 min-w-0 items-center justify-between gap-4 py-4.5 text-left cursor-pointer"
+                      >
+                        <div className="flex items-center gap-4 min-w-0">
+                          {/* Track Number / Play / Equalizer Indicator */}
+                          <div className="w-8 shrink-0 flex items-center justify-center">
+                            {isRowPlaying ? (
+                              <span className="flex items-end gap-[2px] h-3.5">
+                                <span className="w-[2px] bg-[#e10600] animate-[pulse_0.6s_ease-in-out_infinite] h-full" />
+                                <span className="w-[2px] bg-[#e10600] animate-[pulse_0.85s_ease-in-out_infinite] h-2" />
+                                <span className="w-[2px] bg-[#e10600] animate-[pulse_0.5s_ease-in-out_infinite] h-3" />
                               </span>
-                              <Play className="hidden group-hover:block h-3.5 w-3.5 text-[#f5f4f0] fill-current" />
-                            </>
-                          )}
-                        </div>
-
-                        <div className="min-w-0">
-                          <p
-                            className={`truncate text-base sm:text-lg font-medium transition-colors ${
-                              isCurrent
-                                ? "text-[#f5f4f0]"
-                                : "text-[#f5f4f0]/85 group-hover:text-[#f5f4f0]"
-                            }`}
-                          >
-                            {track.title}
-                            {track.featuring && (
-                              <span className="ml-2 font-editorial italic text-sm text-[#9d9b95]">
-                                feat. {track.featuring}
-                              </span>
+                            ) : (
+                              <>
+                                <span
+                                  className={`font-mono text-xs group-hover:hidden ${
+                                    isCurrent ? "text-[#e10600]" : "text-[#5d5b57]"
+                                  }`}
+                                >
+                                  {track.number}
+                                </span>
+                                <Play className="hidden group-hover:block h-3.5 w-3.5 text-[#f5f4f0] fill-current" />
+                              </>
                             )}
-                          </p>
-                          <p className="font-mono text-[10px] tracking-[0.18em] text-[#5d5b57] uppercase mt-0.5">
-                            {track.key} · {track.bpm} BPM
-                          </p>
-                        </div>
-                      </div>
+                          </div>
 
-                      <div className="flex items-center gap-4 shrink-0">
-                        <span className="hidden sm:inline font-mono text-[10px] tracking-[0.2em] text-[#9d9b95] uppercase opacity-0 transition-opacity group-hover:opacity-100">
-                          {isRowPlaying ? "Playing" : "Preview"}
-                        </span>
-                        <span className="font-mono text-xs tabular-nums text-[#9d9b95]">
-                          {track.duration}
-                        </span>
-                      </div>
-                    </button>
+                          <div className="min-w-0">
+                            <p
+                              className={`truncate text-base sm:text-lg font-medium transition-colors ${
+                                isCurrent
+                                  ? "text-[#f5f4f0]"
+                                  : "text-[#f5f4f0]/85 group-hover:text-[#f5f4f0]"
+                              }`}
+                            >
+                              {track.title}
+                              {track.featuring && (
+                                <span className="ml-2 font-editorial italic text-sm text-[#9d9b95]">
+                                  feat. {track.featuring}
+                                </span>
+                              )}
+                            </p>
+                            <p className="font-mono text-[10px] tracking-[0.18em] text-[#5d5b57] uppercase mt-0.5">
+                              {track.key} · {track.bpm} BPM
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-4 shrink-0">
+                          <span className="hidden sm:inline font-mono text-[10px] tracking-[0.2em] text-[#9d9b95] uppercase opacity-0 transition-opacity group-hover:opacity-100">
+                            {isRowPlaying ? "Playing" : "Preview"}
+                          </span>
+                          <span className="font-mono text-xs tabular-nums text-[#9d9b95]">
+                            {track.duration}
+                          </span>
+                        </div>
+                      </button>
+
+                      {track.spotifyTrackUrl && (
+                        <a
+                          href={track.spotifyTrackUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          title={`Open ${track.title} on Spotify`}
+                          aria-label={`Open ${track.title} on Spotify`}
+                          className="shrink-0 p-2 text-[#5d5b57] hover:text-[#e10600] transition-colors"
+                        >
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+                    </div>
                   );
                 })}
               </div>
@@ -348,8 +364,9 @@ export function DiscographySection() {
                   {[
                     { name: "Spotify", url: activeAlbum.streaming.spotify },
                     { name: "Apple Music", url: activeAlbum.streaming.appleMusic },
-                    { name: "YouTube", url: activeAlbum.streaming.youtube },
+                    { name: "YouTube Music", url: activeAlbum.streaming.youtubeMusic },
                     { name: "Audiomack", url: activeAlbum.streaming.audiomack },
+                    { name: "YouTube", url: activeAlbum.streaming.youtube },
                   ].map((platform) => (
                     <a
                       key={platform.name}
@@ -363,6 +380,33 @@ export function DiscographySection() {
                     </a>
                   ))}
                 </div>
+              </div>
+
+              {/* Official Embedded Spotify Player */}
+              <div className="mt-7 border border-[#f5f4f0]/10 bg-[#0b0b0d] p-4">
+                <div className="mb-3 flex items-center justify-between">
+                  <span className="font-mono text-[10px] tracking-[0.22em] text-[#9d9b95] uppercase">
+                    OFFICIAL SPOTIFY STREAM · FULL TRACKS
+                  </span>
+                  <a
+                    href={activeAlbum.streaming.spotify}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 font-mono text-[10px] tracking-[0.18em] text-[#e10600] uppercase hover:text-[#f5f4f0] transition-colors"
+                  >
+                    <span>Open App</span>
+                    <ArrowUpRight className="h-3 w-3" />
+                  </a>
+                </div>
+                <iframe
+                  title={`Spotify player for ${activeAlbum.title}`}
+                  src={activeAlbum.spotifyEmbedUrl}
+                  width="100%"
+                  height={activeAlbum.tracks.length > 1 ? 352 : 152}
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                  loading="lazy"
+                  className="rounded-none border-0 bg-[#050505]"
+                />
               </div>
             </div>
           </motion.div>

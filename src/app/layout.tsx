@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "VICKIJAZZ — Official Archive & Discography",
     description:
-      "Velvet grooves, obsidian atmospheres, and live soul-jazz. Listen to Midnight Velvet, Obsidian Notes, Crimson Encore, and Velvet & Static.",
+      "Official catalog of VickiJazz managed by No Stress Entertainment. Stream SMILE AGAIN, VICKIJAZZ — EP, Bayelsa, Butterflies, and live archives.",
     type: "website",
   },
 };

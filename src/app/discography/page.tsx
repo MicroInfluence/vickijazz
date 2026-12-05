@@ -4,7 +4,7 @@ import { DiscographySection } from "@/components/DiscographySection";
 export const metadata: Metadata = {
   title: "Discography — VICKIJAZZ",
   description:
-    "Explore the VickiJazz Vinyl Vault: Midnight Velvet, Obsidian Notes, Crimson Encore, and Velvet & Static with interactive audio audition.",
+    "Explore the official VickiJazz Vinyl Vault: SMILE AGAIN, VICKIJAZZ — EP, Bayelsa Sessions, and Early Singles Archive with interactive previews and Spotify streaming.",
 };
 
 export default function DiscographyPage() {

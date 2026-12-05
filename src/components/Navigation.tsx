@@ -177,15 +177,17 @@ export function Navigation() {
             <div className="mt-8 space-y-5">
               <div className="flex flex-wrap gap-4 border-t border-[#f5f4f0]/10 pt-5">
                 {ARTIST_PROFILE.socials.map((s) => (
-                  <Link
+                  <a
                     key={s.label}
                     href={s.href}
+                    target="_blank"
+                    rel="noreferrer"
                     onClick={() => setMobileOpen(false)}
                     className="inline-flex items-center gap-1 font-mono text-[10px] tracking-[0.2em] text-[#9d9b95] uppercase hover:text-[#f5f4f0]"
                   >
                     <span>{s.label}</span>
                     <ArrowUpRight className="h-3 w-3 text-[#e10600]" />
-                  </Link>
+                  </a>
                 ))}
               </div>
 

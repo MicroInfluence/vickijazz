@@ -213,8 +213,8 @@ export function HeroSection() {
                 )}
                 <span>
                   {isFlagshipPlaying
-                    ? "Pause Midnight Velvet"
-                    : "Listen — Midnight Velvet"}
+                    ? `Pause ${flagshipTrack.title}`
+                    : `Listen — ${flagshipTrack.title}`}
                 </span>
               </button>
 
@@ -224,7 +224,7 @@ export function HeroSection() {
                 className="group inline-flex items-center gap-3 border border-[#f5f4f0]/20 px-7 py-4 text-xs font-medium tracking-[0.2em] text-[#f5f4f0] uppercase transition-colors hover:border-[#f5f4f0]/60"
               >
                 <Disc3 className="h-3.5 w-3.5 text-[#e10600] transition-transform duration-500 group-hover:rotate-90" />
-                <span>Explore 04 Albums</span>
+                <span>Explore Discography</span>
               </Link>
             </div>
 
@@ -290,10 +290,10 @@ export function HeroSection() {
                 <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
                   <div>
                     <p className="font-mono text-[10px] tracking-[0.22em] text-[#e10600] uppercase">
-                      NEW ALBUM OUT NOW
+                      NEW RELEASE OUT NOW
                     </p>
                     <p className="mt-1 font-editorial text-2xl italic text-[#f5f4f0]">
-                      Midnight Velvet
+                      {flagshipAlbum.title}
                     </p>
                   </div>
                   <span className="font-mono text-[9px] tracking-[0.18em] text-[#9d9b95] uppercase">
