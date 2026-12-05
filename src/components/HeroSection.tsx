@@ -36,10 +36,14 @@ export function HeroSection() {
   const handleVideoCanPlay = () => {
     setVideoReady(true);
     const video = videoRef.current;
-    if (video && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (!video) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       video.pause();
       setVideoPaused(true);
+      return;
     }
+    video.muted = true;
+    video.play().catch(() => {});
   };
 
   const toggleHeroVideo = () => {
@@ -129,7 +133,7 @@ export function HeroSection() {
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="auto"
             poster={ARTIST_PROFILE.heroVideoPoster}
             onCanPlay={handleVideoCanPlay}
             onError={() => setVideoMissing(true)}
@@ -137,7 +141,6 @@ export function HeroSection() {
               videoReady ? "opacity-100" : "opacity-0"
             }`}
           >
-            <source src={ARTIST_PROFILE.heroVideoWebm} type="video/webm" />
             <source
               src={ARTIST_PROFILE.heroVideo}
               type="video/mp4"
@@ -151,7 +154,7 @@ export function HeroSection() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(90deg, rgba(5,5,5,0.88) 0%, rgba(5,5,5,0.68) 46%, rgba(5,5,5,0.52) 100%)",
+              "linear-gradient(90deg, rgba(5,5,5,0.82) 0%, rgba(5,5,5,0.58) 46%, rgba(5,5,5,0.42) 100%)",
           }}
         />
         <div
