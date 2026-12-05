@@ -21,7 +21,7 @@ const CHAPTERS = [
     title: "Live Tour",
     subtitle: "VickiJazz Live 2.0",
     description:
-      "Headline live concert on Dec 23, 2026 at Obele Street, Bayelsa (No Stress Ent. × Inimex Ent.) — more dates coming soon.",
+      "Headline live concert on Dec 23, 2026 at Obele Street, Bayelsa (No Stress Ent. × Inimex Ent.). More dates coming soon.",
     href: "/tour",
     image: "/images/event-vickijazz-live-2.jpg",
     meta: `NEXT · ${TOUR_DATES[0].date} ${TOUR_DATES[0].monthYear} · ${TOUR_DATES[0].city.toUpperCase()}`,
@@ -77,7 +77,7 @@ export function HomeChaptersSection() {
           </div>
 
           <p className="max-w-md text-sm leading-relaxed text-[#9d9b95]">
-            Navigate each room of the VickiJazz catalog—audio and Nocturne remain live
+            Navigate each room of the VickiJazz catalog. Audio and Nocturne remain live
             as you move between pages.
           </p>
         </div>

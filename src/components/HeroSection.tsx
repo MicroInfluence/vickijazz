@@ -25,26 +25,53 @@ export function HeroSection() {
   const videoWrapRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [revealColor, setRevealColor] = useState(false);
-  const [videoReady, setVideoReady] = useState(false);
   const [videoPaused, setVideoPaused] = useState(false);
-  const [videoMissing, setVideoMissing] = useState(false);
 
   const flagshipAlbum = ALBUMS[0];
   const flagshipTrack = flagshipAlbum.tracks[0];
   const isFlagshipPlaying = isPlaying && currentTrack.id === flagshipTrack.id;
 
-  const handleVideoCanPlay = () => {
-    setVideoReady(true);
+  // Ensure muted autoplay on desktop & mobile (including cached/hydrated video)
+  useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
+
+    video.defaultMuted = true;
+    video.muted = true;
+    video.playsInline = true;
+
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       video.pause();
-      setVideoPaused(true);
       return;
     }
-    video.muted = true;
-    video.play().catch(() => {});
-  };
+
+    const attemptPlay = () => {
+      video.muted = true;
+      video.play().catch(() => {});
+    };
+
+    attemptPlay();
+    video.addEventListener("loadeddata", attemptPlay);
+    video.addEventListener("canplay", attemptPlay);
+
+    // Fallback unlock on first tap/click if mobile browser deferred autoplay
+    const unlockOnGesture = () => {
+      if (video.paused) {
+        attemptPlay();
+      }
+      window.removeEventListener("touchstart", unlockOnGesture);
+      window.removeEventListener("pointerdown", unlockOnGesture);
+    };
+    window.addEventListener("touchstart", unlockOnGesture, { passive: true });
+    window.addEventListener("pointerdown", unlockOnGesture, { passive: true });
+
+    return () => {
+      video.removeEventListener("loadeddata", attemptPlay);
+      video.removeEventListener("canplay", attemptPlay);
+      window.removeEventListener("touchstart", unlockOnGesture);
+      window.removeEventListener("pointerdown", unlockOnGesture);
+    };
+  }, []);
 
   const toggleHeroVideo = () => {
     const video = videoRef.current;
@@ -111,57 +138,38 @@ export function HeroSection() {
       ref={sectionRef}
       className="relative min-h-screen w-full flex flex-col justify-between pt-28 pb-24 sm:pt-32 sm:pb-28 overflow-hidden border-b border-[#f5f4f0]/10"
     >
-      {/* Full-Bleed B&W Editorial Video Backdrop (graceful studio still fallback until /video/hero-noir.mp4 is added) */}
+      {/* Full-Bleed B&W Editorial Video Backdrop */}
       <div
         ref={videoWrapRef}
         aria-hidden="true"
         className="pointer-events-none absolute -inset-y-12 inset-x-0 overflow-hidden bg-[#050505]"
       >
-        {/* Subtle monochrome studio still fallback behind scrim */}
-        <img
-          src={ARTIST_PROFILE.heroVideoPoster}
-          alt=""
-          className={`h-full w-full object-cover object-center scale-[1.04] video-noir transition-opacity duration-1000 ${
-            videoReady ? "opacity-0" : "opacity-35"
-          }`}
+        <video
+          ref={videoRef}
+          src={ARTIST_PROFILE.heroVideo}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          onPlay={() => setVideoPaused(false)}
+          onPause={() => setVideoPaused(true)}
+          className="absolute inset-0 h-full w-full object-cover object-center scale-[1.03] video-noir opacity-100"
         />
 
-        {!videoMissing && (
-          <video
-            ref={videoRef}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            poster={ARTIST_PROFILE.heroVideoPoster}
-            onCanPlay={handleVideoCanPlay}
-            onError={() => setVideoMissing(true)}
-            className={`absolute inset-0 h-full w-full object-cover object-center scale-[1.03] video-noir ${
-              videoReady ? "opacity-100" : "opacity-0"
-            }`}
-          >
-            <source
-              src={ARTIST_PROFILE.heroVideo}
-              type="video/mp4"
-              onError={() => setVideoMissing(true)}
-            />
-          </video>
-        )}
-
-        {/* Editorial Noir Scrim — preserves crisp typography contrast */}
+        {/* Editorial Noir Scrim for crisp typography contrast */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(90deg, rgba(5,5,5,0.82) 0%, rgba(5,5,5,0.58) 46%, rgba(5,5,5,0.42) 100%)",
+              "linear-gradient(90deg, rgba(5,5,5,0.72) 0%, rgba(5,5,5,0.44) 48%, rgba(5,5,5,0.28) 100%)",
           }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(5,5,5,0.72) 0%, transparent 22%, transparent 68%, rgba(5,5,5,0.98) 100%)",
+              "linear-gradient(180deg, rgba(5,5,5,0.58) 0%, transparent 22%, transparent 68%, rgba(5,5,5,0.96) 100%)",
           }}
         />
       </div>
@@ -184,7 +192,7 @@ export function HeroSection() {
             <div className="hero-reveal flex items-center gap-4 mb-6">
               <span className="h-[1px] w-10 bg-[#e10600]" />
               <span className="font-mono text-[11px] tracking-[0.26em] text-[#9d9b95] uppercase">
-                {ARTIST_PROFILE.location} — EDITION IV
+                {ARTIST_PROFILE.location} · EDITION IV
               </span>
             </div>
 
@@ -214,7 +222,7 @@ export function HeroSection() {
                 <span>
                   {isFlagshipPlaying
                     ? `Pause ${flagshipTrack.title}`
-                    : `Listen — ${flagshipTrack.title}`}
+                    : `Listen: ${flagshipTrack.title}`}
                 </span>
               </button>
 
@@ -339,17 +347,15 @@ export function HeroSection() {
         </a>
 
         <div className="flex items-center gap-5">
-          {videoReady && (
-            <button
-              id="hero-video-toggle-btn"
-              type="button"
-              onClick={toggleHeroVideo}
-              className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.22em] text-[#9d9b95] uppercase transition-colors hover:text-[#f5f4f0] cursor-pointer"
-            >
-              <Film className="h-3 w-3 text-[#e10600]" />
-              <span>{videoPaused ? "Play B&W Reel" : "Pause B&W Reel"}</span>
-            </button>
-          )}
+          <button
+            id="hero-video-toggle-btn"
+            type="button"
+            onClick={toggleHeroVideo}
+            className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.22em] text-[#9d9b95] uppercase transition-colors hover:text-[#f5f4f0] cursor-pointer"
+          >
+            <Film className="h-3 w-3 text-[#e10600]" />
+            <span>{videoPaused ? "Play B&W Reel" : "Pause B&W Reel"}</span>
+          </button>
           <span className="hidden sm:inline font-mono text-[10px] tracking-[0.22em] text-[#5d5b57] uppercase">
             33⅓ RPM · STEREO ANALOG MASTER
           </span>

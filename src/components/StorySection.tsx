@@ -53,7 +53,7 @@ export function StorySection() {
                     &ldquo;{item.quote}&rdquo;
                   </p>
                   <footer className="mt-2 font-mono text-[10px] tracking-[0.24em] text-[#9d9b95] uppercase">
-                    — {item.publication}
+                    {item.publication}
                   </footer>
                 </blockquote>
               ))}
@@ -105,7 +105,7 @@ export function StorySection() {
                   STUDIO EMBLEM · {ARTIST_PROFILE.museBreed}
                 </p>
                 <p className="mt-1 font-editorial text-2xl text-[#f5f4f0]">
-                  Nocturne — Interactive 3D Companion
+                  Nocturne: Interactive 3D Companion
                 </p>
                 <div className="mt-2.5 flex flex-wrap gap-4">
                   <button

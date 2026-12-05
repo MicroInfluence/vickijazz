@@ -85,7 +85,7 @@ function CompanionCatStage({
       moverRef.current.position.y = -0.62;
       moverRef.current.rotation.y = p.facingYaw;
     } else {
-      // Poised perch view — smoothly angle toward center-left of screen
+      // Poised perch view, smoothly angle toward center-left of screen
       moverRef.current.position.x += (0 - moverRef.current.position.x) * Math.min(1, dt * 5);
       moverRef.current.position.y = -0.64;
       const targetYaw = -0.26 + pointerRef.current.x * 0.16;

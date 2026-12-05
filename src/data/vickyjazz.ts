@@ -74,7 +74,7 @@ export const ARTIST_LINKS = {
 export const ARTIST_PROFILE = {
   name: "VICKIJAZZ",
   tagline: "Afro-Fusion, Midnight Soul & Live Stage Energy",
-  location: "Lagos · London · Worldwide",
+  location: "Lagos · Bayelsa",
   museName: "Nocturne",
   museBreed: "Black American Shorthair",
   heroPhoto: "/images/vickyjazz-live-hero.jpg",
@@ -87,16 +87,16 @@ export const ARTIST_PROFILE = {
   pressEmail: "press@vickijazz.music",
   management: "No Stress Entertainment",
   bioLead:
-    "VickiJazz bridges kinetic Afro-fusion, velvet soul vocals, and live stage communion—delivering hypnotic records and high-voltage performances managed by No Stress Entertainment.",
+    "VickiJazz bridges kinetic Afro-fusion, velvet soul vocals, and live stage communion, delivering hypnotic records and high-voltage performances managed by No Stress Entertainment.",
   bioParagraphs: [
     "From early cult favorites like Far Away, Monalisa, Amen, and Lowkey to the breakout momentum of Bayelsa and its remix with T-Classic, VickiJazz builds every song around warm melodies, honest lyricism, and undeniable live bounce.",
-    "His self-titled 2024 project VICKIJAZZ — EP (featuring Lion, Celebration, Butterflies, and Don't Care) cemented his signature palette, leading directly into 2026's radiant single SMILE AGAIN.",
+    "His self-titled 2024 project VICKIJAZZ EP (featuring Lion, Celebration, Butterflies, and Don't Care) cemented his signature palette, leading directly into 2026's radiant single SMILE AGAIN.",
     "Always present in the late-night studio world is Nocturne, the sleek black American Shorthair cat whose golden-amber eyes and nocturnal poise anchor the visual emblem of the VickiJazz archive.",
   ],
   pressQuotes: [
     {
       quote:
-        "VickiJazz turns a crowded hall into an electric after-hours sanctuary within four bars—effortless voice, live bounce, zero filler.",
+        "VickiJazz turns a crowded hall into an electric after-hours sanctuary within four bars: effortless voice, live bounce, zero filler.",
       publication: "THE NOCTURNE REVIEW",
     },
     {
@@ -140,7 +140,7 @@ export const ALBUMS: Album[] = [
     producer: "VickiJazz · No Stress Entertainment",
     recordedAt: "Lagos Studio Sessions · Feb 2026",
     linerNotes:
-      "Released February 20, 2026, SMILE AGAIN opens VickiJazz's newest chapter—fusing luminous Afro-soul phrasing, crisp percussion, and warm nocturnal groove built for midnight drives and mainstage singalongs.",
+      "Released February 20, 2026, SMILE AGAIN opens VickiJazz's newest chapter, fusing luminous Afro-soul phrasing, crisp percussion, and warm nocturnal groove built for midnight drives and mainstage singalongs.",
     spotifyEmbedUrl:
       "https://open.spotify.com/embed/track/5eySGRL71bhIUr033S9KB9?utm_source=generator&theme=0",
     streaming: {
@@ -166,7 +166,7 @@ export const ALBUMS: Album[] = [
   {
     id: "vickijazz-ep",
     catalogNo: "VJ-003",
-    title: "VICKIJAZZ — EP",
+    title: "VICKIJAZZ EP",
     subtitle: "EP · 5-TRACK SIGNATURE PROJECT",
     year: "2024",
     format: "5-Track EP · Digital & Live Set",
@@ -176,7 +176,7 @@ export const ALBUMS: Album[] = [
     producer: "VickiJazz · No Stress Entertainment",
     recordedAt: "Released November 1, 2024",
     linerNotes:
-      "VickiJazz's self-titled 5-track statement—moving seamlessly from the bold opening pulse of LION and the euphoria of CELEBRATION into the silky intimacy of BUTTERFLIES, DON'T CARE, and the T-Classic-assisted BAYELSA Remix.",
+      "VickiJazz's self-titled 5-track statement, moving seamlessly from the bold opening pulse of LION and the euphoria of CELEBRATION into the silky intimacy of BUTTERFLIES, DON'T CARE, and the T-Classic-assisted BAYELSA Remix.",
     spotifyEmbedUrl:
       "https://open.spotify.com/embed/artist/3VWTPcscdzb8CFByY7AiR6?utm_source=generator&theme=0",
     streaming: {
@@ -193,7 +193,7 @@ export const ALBUMS: Album[] = [
         title: "LION",
         duration: "2:45",
         bpm: 108,
-        key: "VICKIJAZZ — EP",
+        key: "VICKIJAZZ EP",
         audioSrc: "/audio/previews/lion.mp3",
         spotifyTrackUrl: "https://open.spotify.com/track/1I8kI3bh1CbDo4JYhNiVxm",
       },
@@ -203,7 +203,7 @@ export const ALBUMS: Album[] = [
         title: "CELEBRATION",
         duration: "3:24",
         bpm: 112,
-        key: "VICKIJAZZ — EP",
+        key: "VICKIJAZZ EP",
         audioSrc: "/audio/previews/celebration.mp3",
         spotifyTrackUrl: "https://open.spotify.com/track/01xC4Y0MJ5MTAV2vRfChTI",
       },
@@ -213,7 +213,7 @@ export const ALBUMS: Album[] = [
         title: "BUTTERFLIES",
         duration: "2:45",
         bpm: 98,
-        key: "VICKIJAZZ — EP",
+        key: "VICKIJAZZ EP",
         audioSrc: "/audio/previews/butterflies.mp3",
         spotifyTrackUrl: "https://open.spotify.com/track/2oFoj7JgBlNSpOmzrj5kZl",
       },
@@ -223,7 +223,7 @@ export const ALBUMS: Album[] = [
         title: "DON'T CARE",
         duration: "2:40",
         bpm: 104,
-        key: "VICKIJAZZ — EP",
+        key: "VICKIJAZZ EP",
         audioSrc: "/audio/previews/dont-care.mp3",
         spotifyTrackUrl: "https://open.spotify.com/track/2PQKMoWDojBQK6ICtEfKU6",
       },
@@ -233,7 +233,7 @@ export const ALBUMS: Album[] = [
         title: "BAYELSA (Remix)",
         duration: "2:39",
         bpm: 106,
-        key: "VICKIJAZZ — EP",
+        key: "VICKIJAZZ EP",
         featuring: "T-Classic",
         audioSrc: "/audio/previews/bayelsa-remix.mp3",
         spotifyTrackUrl: "https://open.spotify.com/track/04LaOikIO6KdfEangKwUBf",
@@ -253,7 +253,7 @@ export const ALBUMS: Album[] = [
     producer: "VickiJazz · No Stress Entertainment",
     recordedAt: "Bayelsa & Lagos Sessions · 2023–2024",
     linerNotes:
-      "The breakthrough anthem that ignited VickiJazz's crowd-favorite live moments—collected across the 2023 original single, the electric 2024 Remix featuring T-Classic, and the stripped-back Acoustic edition.",
+      "The breakthrough anthem that ignited VickiJazz's crowd-favorite live moments, collected across the 2023 original single, the electric 2024 Remix featuring T-Classic, and the stripped-back Acoustic edition.",
     spotifyEmbedUrl:
       "https://open.spotify.com/embed/track/1JsVsZ5pU8aHCNmMYcrgkc?utm_source=generator&theme=0",
     streaming: {
@@ -309,7 +309,7 @@ export const ALBUMS: Album[] = [
     producer: "VickiJazz",
     recordedAt: "Archive Sessions · 2019–2022",
     linerNotes:
-      "The foundational singles that shaped VickiJazz's vocal identity—spanning the sleek minimalism of Lowkey (2022), the soulful conviction of Amen (2021), Monalisa (2020), and debut gem Far Away (2019).",
+      "The foundational singles that shaped VickiJazz's vocal identity, spanning the sleek minimalism of Lowkey (2022), the soulful conviction of Amen (2021), Monalisa (2020), and debut gem Far Away (2019).",
     spotifyEmbedUrl:
       "https://open.spotify.com/embed/track/5v9bJCXc4xF1W5Kyzefbdf?utm_source=generator&theme=0",
     streaming: {
@@ -402,7 +402,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "gal-3",
-    title: "Stage Haze — Live Cut",
+    title: "Stage Haze: Live Cut",
     caption: "Uncut concert atmosphere under overhead white & crimson beams.",
     credit: "VickiJazz Visuals",
     year: "2025",

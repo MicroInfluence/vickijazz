@@ -50,9 +50,25 @@ export function Footer() {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#f5f4f0]/10 pt-6">
-          <span className="font-mono text-[10px] tracking-[0.22em] text-[#5d5b57] uppercase">
-            {ARTIST_PROFILE.location}
-          </span>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <span className="font-mono text-[10px] tracking-[0.22em] text-[#5d5b57] uppercase">
+              {ARTIST_PROFILE.location}
+            </span>
+            <span className="text-[#5d5b57]/50" aria-hidden="true">
+              ·
+            </span>
+            <span className="font-mono text-[10px] tracking-[0.2em] text-[#9d9b95] uppercase">
+              Designed by{" "}
+              <a
+                href="https://microinfluence.com.ng"
+                target="_blank"
+                rel="noreferrer"
+                className="text-[#f5f4f0] underline decoration-[#e10600] underline-offset-4 transition-colors hover:text-[#e10600]"
+              >
+                MicroInfluence
+              </a>
+            </span>
+          </div>
 
           <div className="flex flex-wrap items-center gap-5">
             {ARTIST_PROFILE.socials.map((s) => (

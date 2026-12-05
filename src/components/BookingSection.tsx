@@ -46,16 +46,16 @@ export function BookingSection() {
             </h1>
 
             <p className="mt-6 text-base leading-relaxed text-[#9d9b95] font-light">
-              Represented worldwide by {ARTIST_PROFILE.management}. Available for
-              headline brass ensemble dates, intimate quartet residencies, international
-              festivals, and film/commercial sync licensing.
+              Represented by {ARTIST_PROFILE.management}. Available for headline
+              live band dates, intimate club residencies, festivals, and
+              film/commercial sync licensing across Lagos, Bayelsa, and Nigeria.
             </p>
 
             {/* Direct Contact Lines */}
             <div className="mt-10 space-y-6 border-t border-[#f5f4f0]/10 pt-8">
               <div>
                 <p className="font-mono text-[10px] tracking-[0.22em] text-[#5d5b57] uppercase">
-                  Worldwide Booking Inquiries
+                  Booking Inquiries
                 </p>
                 <a
                   href={`mailto:${ARTIST_PROFILE.bookingEmail}`}
@@ -212,7 +212,7 @@ export function BookingSection() {
                       type="text"
                       value={cityDate}
                       onChange={(e) => setCityDate(e.target.value)}
-                      placeholder="e.g. London · Jazz Cafe · March 2027"
+                      placeholder="e.g. Lagos · Victoria Island · March 2027"
                       className="w-full bg-[#050505] border border-[#f5f4f0]/14 px-3.5 py-3 text-sm text-[#f5f4f0] placeholder:text-[#5d5b57] focus:border-[#f5f4f0]/50 focus:outline-none"
                     />
                   </div>

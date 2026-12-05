@@ -23,14 +23,14 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "VICKIJAZZ — Official Archive, Discography & Live Experience",
+  title: "VICKIJAZZ | Official Archive, Discography & Live Experience",
   description:
     "The official digital archive of VickiJazz. Explore multi-album neo-jazz and soul discography, live stage visuals, tour dates, and an interactive 3D studio experience.",
   keywords: ["VickiJazz", "Jazz", "Neo-Soul", "Discography", "Live Music", "Albums", "EPK"],
   openGraph: {
-    title: "VICKIJAZZ — Official Archive & Discography",
+    title: "VICKIJAZZ | Official Archive & Discography",
     description:
-      "Official catalog of VickiJazz managed by No Stress Entertainment. Stream SMILE AGAIN, VICKIJAZZ — EP, Bayelsa, Butterflies, and live archives.",
+      "Official catalog of VickiJazz managed by No Stress Entertainment. Stream SMILE AGAIN, VICKIJAZZ EP, Bayelsa, Butterflies, and live archives.",
     type: "website",
   },
 };

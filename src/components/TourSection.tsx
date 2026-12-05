@@ -63,7 +63,7 @@ export function TourSection() {
             </p>
           </div>
 
-          {/* FEATURED UPCOMING EVENT SPOTLIGHT — VICKIJAZZ LIVE 2.0 */}
+          {/* FEATURED UPCOMING EVENT SPOTLIGHT: VICKIJAZZ LIVE 2.0 */}
           {featuredEvent && (
             <div className="grid grid-cols-1 lg:grid-cols-12 border border-[#f5f4f0]/14 bg-[#0b0b0d] overflow-hidden">
               {/* Event Banner Poster */}
@@ -110,7 +110,7 @@ export function TourSection() {
 
                   <p className="mt-5 text-sm sm:text-base leading-relaxed text-[#9d9b95] font-light">
                     VickiJazz returns to Bayelsa on December 23, 2026 for an electric
-                    live headline experience at Obele Street—featuring live band
+                    live headline experience at Obele Street, featuring live band
                     instrumentation, fan-favorite catalog cuts, and surprise guest
                     appearances.
                   </p>
@@ -180,7 +180,7 @@ export function TourSection() {
             </div>
           )}
 
-          {/* NEXT EVENTS — COMING SOON */}
+          {/* NEXT EVENTS: COMING SOON */}
           <div className="mt-12 border-t border-[#f5f4f0]/14 pt-12">
             <div className="border border-[#f5f4f0]/10 bg-[#08080a] p-8 sm:p-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <div className="max-w-2xl">
@@ -189,14 +189,14 @@ export function TourSection() {
                   <span>NEXT EVENTS · COMING SOON</span>
                 </div>
                 <h3 className="mt-3 font-editorial text-3xl sm:text-4xl font-medium text-[#f5f4f0]">
-                  2027 Live Dates &amp; Cities —{" "}
+                  2027 Live Dates &amp; Cities:{" "}
                   <span className="italic font-normal text-[#f5f4f0]/80">
                     Coming Soon
                   </span>
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-[#9d9b95] font-light">
-                  Following VickiJazz Live 2.0 in Bayelsa, the next run of live dates,
-                  club sessions, and festival appearances will be announced here first.
+                  Following VickiJazz Live 2.0 in Bayelsa, the next run of live dates
+                  across Lagos, Bayelsa, and Nigeria will be announced here first.
                   Promoters and festival curators can reach No Stress Entertainment
                   directly.
                 </p>

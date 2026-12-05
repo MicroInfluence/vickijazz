@@ -153,7 +153,7 @@ function buildFelineHeadGeometry(): THREE.BufferGeometry {
     let y = v.y * 0.96;
     let z = v.z * 1.04;
 
-    // Subtle soft shorthair jowls (gentle, natural curve — never sharp or flared)
+    // Subtle soft shorthair jowls (gentle, natural curve, never sharp or flared)
     if (ny < 0.12 && ny > -0.72 && nz > -0.3) {
       const cheekWeight =
         Math.exp(-Math.pow((ny + 0.2) / 0.42, 2)) *
