@@ -99,11 +99,11 @@ export const ARTIST_PROFILE = {
     { label: "ANALOG PRESSINGS", value: "180G WAX" },
   ],
   socials: [
-    { label: "Spotify", href: "#discography" },
-    { label: "Apple Music", href: "#discography" },
-    { label: "Instagram", href: "#visuals" },
-    { label: "YouTube", href: "#visuals" },
-    { label: "Audiomack", href: "#discography" },
+    { label: "Spotify", href: "/discography" },
+    { label: "Apple Music", href: "/discography" },
+    { label: "Instagram", href: "/visuals" },
+    { label: "YouTube", href: "/visuals" },
+    { label: "Audiomack", href: "/discography" },
   ],
 };
 

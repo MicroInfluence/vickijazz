@@ -5,10 +5,7 @@ import dynamic from "next/dynamic";
 import { AudioProvider, useAudioEngine } from "@/context/AudioContext";
 import { SmoothScrollProvider } from "./SmoothScrollProvider";
 import { Navigation } from "./Navigation";
-import { HeroSection } from "./HeroSection";
-import { DiscographySection } from "./DiscographySection";
-import { VisualsAndTourSection } from "./VisualsAndTourSection";
-import { StoryAndBookingSection } from "./StoryAndBookingSection";
+import { Footer } from "./Footer";
 import { AudioPlayerDock } from "./AudioPlayerDock";
 
 const CatPreloader = dynamic(
@@ -21,7 +18,7 @@ const CatCompanion = dynamic(
   { ssr: false }
 );
 
-function ExperienceShell() {
+function ExperienceShell({ children }: { children: React.ReactNode }) {
   const { afterHoursMode, isPlaying } = useAudioEngine();
 
   return (
@@ -37,15 +34,14 @@ function ExperienceShell() {
       {/* Act 1: Fullscreen 3D Black American Shorthair Preloader */}
       <CatPreloader />
 
-      {/* Main Editorial Architecture */}
+      {/* Persistent Editorial Navigation */}
       <Navigation />
 
-      <main className="relative z-10">
-        <HeroSection />
-        <DiscographySection />
-        <VisualsAndTourSection />
-        <StoryAndBookingSection />
-      </main>
+      {/* Active Page Content */}
+      <main className="relative z-10 min-h-screen">{children}</main>
+
+      {/* Shared Editorial Footer */}
+      <Footer />
 
       {/* Act 2: Persistent Interactive 3D Black Cat Companion */}
       <CatCompanion />
@@ -56,10 +52,14 @@ function ExperienceShell() {
   );
 }
 
-export function VickyJazzExperience() {
+export function VickyJazzExperience({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <AudioProvider>
-      <ExperienceShell />
+      <ExperienceShell>{children}</ExperienceShell>
     </AudioProvider>
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { VickyJazzExperience } from "@/components/VickyJazzExperience";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -50,7 +51,7 @@ export default function RootLayout({
       className={`${cormorant.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} dark scroll-smooth antialiased`}
     >
       <body className="min-h-screen bg-[#050505] text-[#f5f4f0] selection:bg-[#e10600] selection:text-[#f5f4f0] overflow-x-hidden">
-        {children}
+        <VickyJazzExperience>{children}</VickyJazzExperience>
       </body>
     </html>
   );

@@ -32,7 +32,7 @@ export function DiscographySection() {
   return (
     <section
       id="discography"
-      className="relative py-24 sm:py-32 border-b border-[#f5f4f0]/10"
+      className="relative pt-32 pb-24 sm:pt-36 sm:pb-32"
     >
       <div className="mx-auto max-w-7xl px-6 sm:px-10">
         {/* Section Header */}
@@ -47,9 +47,9 @@ export function DiscographySection() {
                 THE VINYL VAULT · DISCOGRAPHY
               </span>
             </div>
-            <h2 className="font-editorial text-5xl sm:text-7xl font-medium tracking-[-0.03em] leading-[0.95] text-[#f5f4f0]">
+            <h1 className="font-editorial text-5xl sm:text-7xl font-medium tracking-[-0.03em] leading-[0.95] text-[#f5f4f0]">
               Selected <span className="italic font-normal">Albums</span>
-            </h2>
+            </h1>
           </div>
 
           <p className="max-w-md text-sm leading-relaxed text-[#9d9b95]">

@@ -1,0 +1,73 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { ARTIST_PROFILE } from "@/data/vickyjazz";
+
+const FOOTER_PAGES = [
+  { label: "Home", href: "/" },
+  { label: "Discography", href: "/discography" },
+  { label: "Tour", href: "/tour" },
+  { label: "Visuals", href: "/visuals" },
+  { label: "Story", href: "/story" },
+  { label: "Bookings", href: "/bookings" },
+];
+
+export function Footer() {
+  return (
+    <footer className="relative z-10 border-t border-[#f5f4f0]/10 pt-12 pb-32 sm:pb-36 bg-[#050505]">
+      <div className="mx-auto max-w-7xl px-6 sm:px-10 flex flex-col gap-10">
+        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <div>
+            <Link
+              href="/"
+              className="inline-block font-editorial text-4xl sm:text-5xl font-medium tracking-[-0.03em] text-[#f5f4f0] hover:text-[#f5f4f0]/90 transition-colors"
+            >
+              VICKY<span className="italic font-normal">JAZZ</span>
+              <span className="text-[#e10600]">.</span>
+            </Link>
+            <p className="mt-2 font-mono text-[10px] tracking-[0.24em] text-[#5d5b57] uppercase">
+              © {new Date().getFullYear()} {ARTIST_PROFILE.management} · ALL RIGHTS
+              RESERVED
+            </p>
+          </div>
+
+          <nav
+            aria-label="Footer pages"
+            className="flex flex-wrap items-center gap-x-6 gap-y-2.5"
+          >
+            {FOOTER_PAGES.map((page) => (
+              <Link
+                key={page.href}
+                href={page.href}
+                className="font-mono text-[10px] tracking-[0.22em] text-[#9d9b95] uppercase transition-colors hover:text-[#f5f4f0]"
+              >
+                {page.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#f5f4f0]/10 pt-6">
+          <span className="font-mono text-[10px] tracking-[0.22em] text-[#5d5b57] uppercase">
+            {ARTIST_PROFILE.location}
+          </span>
+
+          <div className="flex flex-wrap items-center gap-5">
+            {ARTIST_PROFILE.socials.map((s) => (
+              <Link
+                key={s.label}
+                href={s.href}
+                className="inline-flex items-center gap-1 font-mono text-[10px] tracking-[0.2em] text-[#9d9b95] uppercase transition-colors hover:text-[#f5f4f0]"
+              >
+                <span>{s.label}</span>
+                <ArrowUpRight className="h-3 w-3 text-[#e10600]" />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}

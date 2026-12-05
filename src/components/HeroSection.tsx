@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDownRight, Disc3, Film, Pause, Play, Sparkles } from "lucide-react";
@@ -216,14 +217,14 @@ export function HeroSection() {
                 </span>
               </button>
 
-              <a
+              <Link
                 id="hero-explore-discography-link"
-                href="#discography"
+                href="/discography"
                 className="group inline-flex items-center gap-3 border border-[#f5f4f0]/20 px-7 py-4 text-xs font-medium tracking-[0.2em] text-[#f5f4f0] uppercase transition-colors hover:border-[#f5f4f0]/60"
               >
                 <Disc3 className="h-3.5 w-3.5 text-[#e10600] transition-transform duration-500 group-hover:rotate-90" />
                 <span>Explore 04 Albums</span>
-              </a>
+              </Link>
             </div>
 
             {/* Subtle Companion Mode Shortcut Row */}
@@ -329,10 +330,10 @@ export function HeroSection() {
       {/* Bottom Scroll Anchor Cue */}
       <div className="relative z-10 mx-auto mt-12 w-full max-w-7xl px-6 sm:px-10 flex items-center justify-between">
         <a
-          href="#discography"
+          href="#chapters"
           className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.25em] text-[#9d9b95] uppercase transition-colors hover:text-[#f5f4f0]"
         >
-          <span>SCROLL TO ENTER THE VAULT</span>
+          <span>SCROLL TO EXPLORE ARCHIVE</span>
           <ArrowDownRight className="h-3.5 w-3.5 text-[#e10600]" />
         </a>
 

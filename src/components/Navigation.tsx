@@ -1,18 +1,23 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, RotateCcw, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowUpRight, Menu, RotateCcw, Volume2, VolumeX, X } from "lucide-react";
+import { ARTIST_PROFILE } from "@/data/vickyjazz";
 import { useAudioEngine } from "@/context/AudioContext";
 
 const NAV_LINKS = [
-  { label: "Discography", href: "#discography" },
-  { label: "Tour", href: "#tour" },
-  { label: "Visuals", href: "#visuals" },
-  { label: "Story & Bookings", href: "#story" },
+  { label: "Discography", href: "/discography" },
+  { label: "Tour", href: "/tour" },
+  { label: "Visuals", href: "/visuals" },
+  { label: "Story", href: "/story" },
+  { label: "Bookings", href: "/bookings" },
 ];
 
 export function Navigation() {
+  const pathname = usePathname();
   const { isPlaying, isMuted, toggleMute, togglePlay, replayIntro } = useAudioEngine();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -23,21 +28,24 @@ export function Navigation() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const isHome = pathname === "/";
+
   return (
     <>
       <header
         id="main-navigation"
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
-          scrolled
+          scrolled || !isHome
             ? "bg-[#050505]/86 backdrop-blur-xl border-b border-[#f5f4f0]/10 py-4"
             : "bg-transparent py-6"
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 sm:px-10">
           {/* Editorial Wordmark */}
-          <a
-            href="#top"
+          <Link
+            href="/"
             id="nav-brand-link"
+            onClick={() => setMobileOpen(false)}
             className="group flex items-center gap-3 focus:outline-none"
           >
             <span
@@ -48,19 +56,27 @@ export function Navigation() {
             <span className="font-editorial text-2xl sm:text-[26px] font-semibold tracking-[-0.02em] text-[#f5f4f0]">
               VICKY<span className="italic font-normal">JAZZ</span>
             </span>
-          </a>
+          </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-9" aria-label="Primary">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="relative font-mono text-[11px] tracking-[0.22em] text-[#9d9b95] uppercase transition-colors hover:text-[#f5f4f0] after:content-[''] after:absolute after:-bottom-1.5 after:left-0 after:h-[1px] after:w-0 after:bg-[#e10600] after:transition-all after:duration-300 hover:after:w-full"
-              >
-                {link.label}
-              </a>
-            ))}
+          <nav className="hidden md:flex items-center gap-8" aria-label="Primary">
+            {NAV_LINKS.map((link) => {
+              const active = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`relative font-mono text-[11px] tracking-[0.22em] uppercase transition-colors after:content-[''] after:absolute after:-bottom-1.5 after:left-0 after:h-[1px] after:bg-[#e10600] after:transition-all after:duration-300 ${
+                    active
+                      ? "text-[#f5f4f0] after:w-full"
+                      : "text-[#9d9b95] hover:text-[#f5f4f0] after:w-0 hover:after:w-full"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </nav>
 
           {/* Right Studio Utility Controls */}
@@ -117,37 +133,74 @@ export function Navigation() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-30 flex flex-col justify-between bg-[#050505]/98 px-8 pt-28 pb-28 backdrop-blur-xl md:hidden"
+            className="fixed inset-0 z-30 flex flex-col justify-between bg-[#050505]/98 px-8 pt-28 pb-28 backdrop-blur-xl md:hidden overflow-y-auto"
           >
-            <nav className="flex flex-col gap-7">
-              {NAV_LINKS.map((link, idx) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-baseline gap-4 border-b border-[#f5f4f0]/10 pb-4"
+            <nav className="flex flex-col gap-5" aria-label="Mobile navigation">
+              <Link
+                href="/"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-baseline gap-4 border-b border-[#f5f4f0]/10 pb-3.5"
+              >
+                <span className="font-mono text-xs text-[#e10600]">00</span>
+                <span
+                  className={`font-editorial text-3xl ${
+                    pathname === "/" ? "text-[#f5f4f0] italic" : "text-[#9d9b95]"
+                  }`}
                 >
-                  <span className="font-mono text-xs text-[#e10600]">
-                    0{idx + 1}
-                  </span>
-                  <span className="font-editorial text-4xl text-[#f5f4f0]">
-                    {link.label}
-                  </span>
-                </a>
-              ))}
+                  Home
+                </span>
+              </Link>
+              {NAV_LINKS.map((link, idx) => {
+                const active = pathname === link.href;
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-baseline gap-4 border-b border-[#f5f4f0]/10 pb-3.5"
+                  >
+                    <span className="font-mono text-xs text-[#e10600]">
+                      0{idx + 1}
+                    </span>
+                    <span
+                      className={`font-editorial text-3xl ${
+                        active ? "text-[#f5f4f0] italic" : "text-[#f5f4f0]/85"
+                      }`}
+                    >
+                      {link.label}
+                    </span>
+                  </Link>
+                );
+              })}
             </nav>
 
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                replayIntro();
-              }}
-              className="inline-flex w-fit items-center gap-2 font-mono text-xs tracking-[0.22em] text-[#9d9b95] uppercase"
-            >
-              <RotateCcw className="h-3.5 w-3.5 text-[#e10600]" />
-              <span>Replay 3D Cat Stage</span>
-            </button>
+            <div className="mt-8 space-y-5">
+              <div className="flex flex-wrap gap-4 border-t border-[#f5f4f0]/10 pt-5">
+                {ARTIST_PROFILE.socials.map((s) => (
+                  <Link
+                    key={s.label}
+                    href={s.href}
+                    onClick={() => setMobileOpen(false)}
+                    className="inline-flex items-center gap-1 font-mono text-[10px] tracking-[0.2em] text-[#9d9b95] uppercase hover:text-[#f5f4f0]"
+                  >
+                    <span>{s.label}</span>
+                    <ArrowUpRight className="h-3 w-3 text-[#e10600]" />
+                  </Link>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  replayIntro();
+                }}
+                className="inline-flex w-fit items-center gap-2 font-mono text-xs tracking-[0.22em] text-[#9d9b95] uppercase"
+              >
+                <RotateCcw className="h-3.5 w-3.5 text-[#e10600]" />
+                <span>Replay 3D Cat Stage</span>
+              </button>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
