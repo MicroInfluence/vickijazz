@@ -49,7 +49,7 @@ const CHAPTERS = [
   {
     index: "05",
     title: "Bookings Desk",
-    subtitle: "Management & Press",
+    subtitle: "No Stress Entertainment",
     description: "Direct booking brief for festivals, headline residencies, private galas, and sync licensing.",
     href: "/bookings",
     image: "/images/album-velvet-static.jpg",

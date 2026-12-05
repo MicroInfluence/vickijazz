@@ -67,7 +67,7 @@ export const ARTIST_PROFILE = {
   catReferencePhoto: "/images/black-cat-ref.jpg",
   bookingEmail: "bookings@vickijazz.music",
   pressEmail: "press@vickijazz.music",
-  management: "Obsidian Note Management",
+  management: "No Stress Entertainment",
   bioLead:
     "VickiJazz sits at the intersection of late-night acoustic jazz, kinetic Afro-soul vocals, and analog cinema—commanding intimate clubs and festival mainstages with unmistakable warmth and electric poise.",
   bioParagraphs: [
