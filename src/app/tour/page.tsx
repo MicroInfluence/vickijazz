@@ -4,7 +4,7 @@ import { TourSection } from "@/components/TourSection";
 export const metadata: Metadata = {
   title: "Live Tour — VICKIJAZZ",
   description:
-    "2026 / 2027 live engagements, club residencies, and brass headline dates across Lagos, London, Paris, New York, and Accra.",
+    "VickiJazz Live 2.0 on December 23, 2026 at Obele Street, Bayelsa — packaged by No Stress Entertainment × Inimex Entertainment. Additional live dates coming soon.",
 };
 
 export default function TourPage() {

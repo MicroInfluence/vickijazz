@@ -36,12 +36,16 @@ export interface Album {
 
 export interface TourDate {
   id: string;
+  title: string;
   date: string;
   monthYear: string;
   city: string;
   country: string;
   venue: string;
   billing: string;
+  presenter?: string;
+  inquiriesPhone?: string;
+  poster?: string;
   status: "TICKETS" | "FEW LEFT" | "SOLD OUT" | "RSVP";
 }
 
@@ -361,54 +365,18 @@ export const ALBUMS: Album[] = [
 
 export const TOUR_DATES: TourDate[] = [
   {
-    id: "tour-1",
-    date: "14",
+    id: "vickijazz-live-2",
+    title: "VICKIJAZZ LIVE 2.0",
+    date: "23",
     monthYear: "DEC 2026",
-    city: "Lagos",
+    city: "Bayelsa",
     country: "NG",
-    venue: "Terra Kulture Arena · SMILE AGAIN Live",
-    billing: "Headline Live Band · No Stress Entertainment",
-    status: "FEW LEFT",
-  },
-  {
-    id: "tour-2",
-    date: "22",
-    monthYear: "JAN 2027",
-    city: "London",
-    country: "UK",
-    venue: "Ronnie Scott's Jazz Club",
-    billing: "Two-Night Late Residency",
-    status: "TICKETS",
-  },
-  {
-    id: "tour-3",
-    date: "08",
-    monthYear: "FEB 2027",
-    city: "Paris",
-    country: "FR",
-    venue: "New Morning",
-    billing: "VickiJazz Live Ensemble",
-    status: "TICKETS",
-  },
-  {
-    id: "tour-4",
-    date: "27",
-    monthYear: "FEB 2027",
-    city: "New York",
-    country: "US",
-    venue: "Blue Note Greenwich Village",
-    billing: "After-Hours Showcase",
+    venue: "Obele Street, Yenagoa, Bayelsa",
+    billing: "Headline Live Concert · Full Live Band & Special Guests",
+    presenter: "Packaged by No Stress Ent. × Inimex Ent.",
+    inquiriesPhone: "+234 803 0834 373",
+    poster: "/images/event-vickijazz-live-2.jpg",
     status: "RSVP",
-  },
-  {
-    id: "tour-5",
-    date: "19",
-    monthYear: "MAR 2027",
-    city: "Accra",
-    country: "GH",
-    venue: "Republic Bar & Courtyard",
-    billing: "Special Acoustic Set",
-    status: "SOLD OUT",
   },
 ];
 

@@ -19,10 +19,11 @@ const CHAPTERS = [
   {
     index: "02",
     title: "Live Tour",
-    subtitle: "2026 / 2027 Season",
-    description: `${TOUR_DATES.length} upcoming club residencies and brass headline nights across Lagos, London, Paris & NYC.`,
+    subtitle: "VickiJazz Live 2.0",
+    description:
+      "Headline live concert on Dec 23, 2026 at Obele Street, Bayelsa (No Stress Ent. × Inimex Ent.) — more dates coming soon.",
     href: "/tour",
-    image: "/images/album-crimson-encore.jpg",
+    image: "/images/event-vickijazz-live-2.jpg",
     meta: `NEXT · ${TOUR_DATES[0].date} ${TOUR_DATES[0].monthYear} · ${TOUR_DATES[0].city.toUpperCase()}`,
     icon: Calendar,
   },
