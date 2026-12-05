@@ -186,11 +186,9 @@ export function HeroSection() {
             </div>
 
             {/* Monumental Tightly-Tracked H1 */}
-            <h1 className="hero-reveal font-editorial text-[clamp(4.2rem,10.5vw,9.2rem)] font-medium leading-[0.88] tracking-[-0.04em] text-[#f5f4f0]">
-              VICKY
-              <span className="block italic font-normal text-[#f5f4f0]/95">
-                JAZZ<span className="text-[#e10600] not-italic">.</span>
-              </span>
+            <h1 className="hero-reveal font-editorial text-[clamp(3.3rem,8.4vw,7.4rem)] font-medium leading-[0.92] tracking-[-0.04em] text-[#f5f4f0] whitespace-nowrap">
+              VICKI<span className="italic font-normal text-[#f5f4f0]/95">JAZZ</span>
+              <span className="text-[#e10600]">.</span>
             </h1>
 
             <p className="hero-reveal mt-7 max-w-xl text-base sm:text-lg leading-relaxed text-[#9d9b95] font-light">
@@ -242,7 +240,7 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* RIGHT EDITORIAL STAGE PORTRAIT (VickyJazz Real Photo) */}
+          {/* RIGHT EDITORIAL STAGE PORTRAIT (VickiJazz Real Photo) */}
           <div className="lg:col-span-5 relative">
             <div
               ref={portraitWrapRef}
@@ -252,7 +250,7 @@ export function HeroSection() {
               <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#0b0b0d]">
                 <img
                   src={ARTIST_PROFILE.heroPhoto}
-                  alt="VickyJazz performing live on stage with band"
+                  alt="VickiJazz performing live on stage with band"
                   className={`h-full w-full object-cover object-top scale-[1.01] group-hover:scale-[1.04] photo-noir ${
                     revealColor ? "photo-color-active" : ""
                   }`}

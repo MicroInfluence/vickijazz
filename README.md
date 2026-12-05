@@ -1,6 +1,6 @@
-# Project VickyJazz
+# Project VickiJazz
 
-Official high-contrast monochrome + crimson artist archive and interactive 3D studio experience for **VickyJazz**, featuring **Nocturne** — an interactive 3D Black American Shorthair companion whose golden-amber eyes shift and pulse crimson in real time with the music.
+Official high-contrast monochrome + crimson artist archive and interactive 3D studio experience for **VickiJazz**, featuring **Nocturne** — an interactive 3D Black American Shorthair companion whose golden-amber eyes shift and pulse crimson in real time with the music.
 
 ## Tech Stack
 - **Next.js 16 (App Router) + TypeScript**
@@ -35,7 +35,7 @@ git push -u origin main
 ```
 
 ## Swapping in Real Content & Assets
-Everything is centralized so you can update VickyJazz's catalog without hunting through components:
+Everything is centralized so you can update VickiJazz's catalog without hunting through components:
 
 1. **Albums, Tracks, Tour Dates, Bio & Links:** Edit [`src/data/vickyjazz.ts`](src/data/vickyjazz.ts).
 2. **Album Covers & Press Photography:** Drop images into `public/images/` and point `coverImage` / `GALLERY_ITEMS` to `/images/<filename>`.

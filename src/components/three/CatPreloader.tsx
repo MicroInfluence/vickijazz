@@ -300,7 +300,7 @@ export function CatPreloader() {
             <div className="flex items-center gap-3">
               <span className="h-1.5 w-1.5 rounded-full bg-[#e10600]" />
               <span className="font-mono text-[11px] tracking-[0.26em] text-[#9d9b95] uppercase">
-                VICKYJAZZ // ARCHIVE EDITION IV
+                VICKIJAZZ // ARCHIVE EDITION IV
               </span>
             </div>
 
@@ -325,7 +325,7 @@ export function CatPreloader() {
                       : "CALIBRATING 3D STAGE & ANALOG MASTERS"}
                   </p>
                   <h2 className="font-editorial text-4xl sm:text-6xl font-medium tracking-[-0.03em] text-[#f5f4f0] leading-none">
-                    VICKY<span className="italic font-normal text-[#f5f4f0]/90">JAZZ</span>
+                    VICKI<span className="italic font-normal text-[#f5f4f0]/90">JAZZ</span>
                   </h2>
                 </div>
 

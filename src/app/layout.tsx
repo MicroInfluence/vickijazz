@@ -23,12 +23,12 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "VICKYJAZZ — Official Archive, Discography & Live Experience",
+  title: "VICKIJAZZ — Official Archive, Discography & Live Experience",
   description:
-    "The official digital archive of VickyJazz. Explore multi-album neo-jazz and soul discography, live stage visuals, tour dates, and an interactive 3D studio experience.",
-  keywords: ["VickyJazz", "Jazz", "Neo-Soul", "Discography", "Live Music", "Albums", "EPK"],
+    "The official digital archive of VickiJazz. Explore multi-album neo-jazz and soul discography, live stage visuals, tour dates, and an interactive 3D studio experience.",
+  keywords: ["VickiJazz", "Jazz", "Neo-Soul", "Discography", "Live Music", "Albums", "EPK"],
   openGraph: {
-    title: "VICKYJAZZ — Official Archive & Discography",
+    title: "VICKIJAZZ — Official Archive & Discography",
     description:
       "Velvet grooves, obsidian atmospheres, and live soul-jazz. Listen to Midnight Velvet, Obsidian Notes, Crimson Encore, and Velvet & Static.",
     type: "website",

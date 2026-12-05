@@ -54,7 +54,7 @@ export interface GalleryItem {
 }
 
 export const ARTIST_PROFILE = {
-  name: "VICKYJAZZ",
+  name: "VICKIJAZZ",
   tagline: "Midnight Soul, Modern Jazz & Velvet Brass",
   location: "Lagos · London · New York",
   museName: "Nocturne",
@@ -65,15 +65,15 @@ export const ARTIST_PROFILE = {
   heroVideoWebm: "/video/hero-noir.webm",
   heroVideoPoster: "/images/gallery-studio-session.jpg",
   catReferencePhoto: "/images/black-cat-ref.jpg",
-  bookingEmail: "bookings@vickyjazz.music",
-  pressEmail: "press@vickyjazz.music",
+  bookingEmail: "bookings@vickijazz.music",
+  pressEmail: "press@vickijazz.music",
   management: "Obsidian Note Management",
   bioLead:
-    "VickyJazz sits at the intersection of late-night acoustic jazz, kinetic Afro-soul vocals, and analog cinema—commanding intimate clubs and festival mainstages with unmistakable warmth and electric poise.",
+    "VickiJazz sits at the intersection of late-night acoustic jazz, kinetic Afro-soul vocals, and analog cinema—commanding intimate clubs and festival mainstages with unmistakable warmth and electric poise.",
   bioParagraphs: [
-    "Raised on smoked-out horn records, live percussion, and modern soul arrangements, VickyJazz crafts albums meant to be experienced from first needle-drop to last resonance. Every live set is built with a tight rhythm section—live brass, Rhodes, upright bass, and unscripted audience communion.",
+    "Raised on smoked-out horn records, live percussion, and modern soul arrangements, VickiJazz crafts albums meant to be experienced from first needle-drop to last resonance. Every live set is built with a tight rhythm section—live brass, Rhodes, upright bass, and unscripted audience communion.",
     "Across four studio and live releases—from the raw tape-hiss minimalism of Velvet & Static to the lush midnight orchestration of Midnight Velvet—his sonic signature stays disciplined: deep shadow, stark honesty, and sudden bursts of crimson heat.",
-    "Always present in the studio booth is Nocturne, his sleek black American Shorthair cat—whose amber gaze and quiet midnight presence inspired the visual emblem behind the VickyJazz archive.",
+    "Always present in the studio booth is Nocturne, his sleek black American Shorthair cat—whose amber gaze and quiet midnight presence inspired the visual emblem behind the VickiJazz archive.",
   ],
   pressQuotes: [
     {
@@ -88,7 +88,7 @@ export const ARTIST_PROFILE = {
     },
     {
       quote:
-        "Few contemporary bandleaders balance monochrome restraint and ecstatic stage energy like VickyJazz.",
+        "Few contemporary bandleaders balance monochrome restraint and ecstatic stage energy like VickiJazz.",
       publication: "MIDNIGHT FREQUENCIES",
     },
   ],
@@ -118,7 +118,7 @@ export const ALBUMS: Album[] = [
     coverImage: "/images/album-midnight-velvet.jpg",
     vinylAccent: "#e10600",
     runtime: "42:18",
-    producer: "VickyJazz & K. Adeyemi",
+    producer: "VickiJazz & K. Adeyemi",
     recordedAt: "Studio Noir, Lagos & Abbey Annex, London",
     linerNotes:
       "Tracked live to 2-inch tape past midnight using a single vintage ribbon microphone for lead vocals. Midnight Velvet blends hushed Rhodes harmonies, walking upright bass, and soaring horn swells into a nocturnal portrait of longing and grace.",
@@ -196,10 +196,10 @@ export const ALBUMS: Album[] = [
     coverImage: "/images/album-obsidian-notes.jpg",
     vinylAccent: "#f5a623",
     runtime: "39:44",
-    producer: "VickyJazz",
+    producer: "VickiJazz",
     recordedAt: "Obsidian Room, Victoria Island",
     linerNotes:
-      "Named after the quiet, prowling elegance of VickyJazz's black American Shorthair companion, Obsidian Notes is an atmospheric instrumental-and-vocal suite built around crisp brushed drums, dark upright basslines, and hypnotic late-night melodies.",
+      "Named after the quiet, prowling elegance of VickiJazz's black American Shorthair companion, Obsidian Notes is an atmospheric instrumental-and-vocal suite built around crisp brushed drums, dark upright basslines, and hypnotic late-night melodies.",
     streaming: {
       spotify: "https://open.spotify.com",
       appleMusic: "https://music.apple.com",
@@ -265,10 +265,10 @@ export const ALBUMS: Album[] = [
     coverImage: "/images/album-crimson-encore.jpg",
     vinylAccent: "#e10600",
     runtime: "54:06",
-    producer: "VickyJazz Live Ensemble",
+    producer: "VickiJazz Live Ensemble",
     recordedAt: "The Grand Hall, Lagos (Sold-Out Show)",
     linerNotes:
-      "Captured in a single electric take in front of an ecstatic standing-room crowd. Zero overdubs—just raw stage microphones, sweating brass, call-and-response vocals, and the unforgettable energy that defines a VickyJazz live show.",
+      "Captured in a single electric take in front of an ecstatic standing-room crowd. Zero overdubs—just raw stage microphones, sweating brass, call-and-response vocals, and the unforgettable energy that defines a VickiJazz live show.",
     streaming: {
       spotify: "https://open.spotify.com",
       appleMusic: "https://music.apple.com",
@@ -324,10 +324,10 @@ export const ALBUMS: Album[] = [
     coverImage: "/images/album-velvet-static.jpg",
     vinylAccent: "#f5f4f0",
     runtime: "36:50",
-    producer: "VickyJazz",
+    producer: "VickiJazz",
     recordedAt: "Home Studio Analog Tape Rig",
     linerNotes:
-      "The debut statement that introduced VickyJazz's distinct noir-jazz language. Built on an Otari quarter-inch tape deck, close-mic'd upright piano, and understated vocal phrasing that rewards headphones at 2 a.m.",
+      "The debut statement that introduced VickiJazz's distinct noir-jazz language. Built on an Otari quarter-inch tape deck, close-mic'd upright piano, and understated vocal phrasing that rewards headphones at 2 a.m.",
     streaming: {
       spotify: "https://open.spotify.com",
       appleMusic: "https://music.apple.com",
@@ -432,7 +432,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "gal-1",
     title: "Live in the Spotlight",
-    caption: "VickyJazz commanding the stage with live band & crowd energy.",
+    caption: "VickiJazz commanding the stage with live band & crowd energy.",
     credit: "PhotosBySammie-TM",
     year: "2026",
     image: "/images/vickyjazz-live-hero.jpg",
@@ -452,7 +452,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: "gal-3",
     title: "Crimson Encore — Stage Haze",
     caption: "Uncut concert atmosphere under overhead white & crimson beams.",
-    credit: "VickyJazz Visuals",
+    credit: "VickiJazz Visuals",
     year: "2024",
     image: "/images/album-crimson-encore.jpg",
     aspect: "square",

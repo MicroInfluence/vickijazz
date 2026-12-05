@@ -311,7 +311,7 @@ const EYE_FRAGMENT_SHADER = /* glsl */ `
     vec3 amberMid   = vec3(0.96, 0.64, 0.04);
     vec3 amberOuter = vec3(0.48, 0.21, 0.01);
 
-    // Molten Crimson iris (when VickyJazz tracks play)
+    // Molten Crimson iris (when VickiJazz tracks play)
     vec3 redInner   = vec3(1.0, 0.34, 0.14);
     vec3 redMid     = vec3(0.92, 0.03, 0.01);
     vec3 redOuter   = vec3(0.24, 0.0, 0.01);

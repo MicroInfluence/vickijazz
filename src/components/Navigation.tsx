@@ -54,7 +54,7 @@ export function Navigation() {
               }`}
             />
             <span className="font-editorial text-2xl sm:text-[26px] font-semibold tracking-[-0.02em] text-[#f5f4f0]">
-              VICKY<span className="italic font-normal">JAZZ</span>
+              VICKI<span className="italic font-normal">JAZZ</span>
             </span>
           </Link>
 

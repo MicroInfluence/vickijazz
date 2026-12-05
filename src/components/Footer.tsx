@@ -24,7 +24,7 @@ export function Footer() {
               href="/"
               className="inline-block font-editorial text-4xl sm:text-5xl font-medium tracking-[-0.03em] text-[#f5f4f0] hover:text-[#f5f4f0]/90 transition-colors"
             >
-              VICKY<span className="italic font-normal">JAZZ</span>
+              VICKI<span className="italic font-normal">JAZZ</span>
               <span className="text-[#e10600]">.</span>
             </Link>
             <p className="mt-2 font-mono text-[10px] tracking-[0.24em] text-[#5d5b57] uppercase">

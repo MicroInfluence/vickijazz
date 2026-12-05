@@ -121,7 +121,7 @@ export function TourSection() {
                 FESTIVALS · RESIDENCIES · PRIVATE GALAS
               </p>
               <p className="mt-2 font-editorial text-2xl sm:text-3xl text-[#f5f4f0]">
-                Bringing VickyJazz & the brass ensemble to your city?
+                Bringing VickiJazz & the brass ensemble to your city?
               </p>
             </div>
             <Link

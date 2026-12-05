@@ -66,7 +66,7 @@ export function StorySection() {
             <div className="group relative aspect-[4/5] w-full overflow-hidden border border-[#f5f4f0]/10 bg-[#0b0b0d]">
               <img
                 src={ARTIST_PROFILE.heroPhoto}
-                alt="VickyJazz performing live"
+                alt="VickiJazz performing live"
                 className="h-full w-full object-cover object-top photo-noir group-hover:scale-[1.03]"
               />
               <div
