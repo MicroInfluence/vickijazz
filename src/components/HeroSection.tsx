@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDownRight, Disc3, Pause, Play, Sparkles } from "lucide-react";
+import { ArrowDownRight, Disc3, Film, Pause, Play, Sparkles } from "lucide-react";
 import { ALBUMS, ARTIST_PROFILE } from "@/data/vickyjazz";
 import { useAudioEngine } from "@/context/AudioContext";
 
@@ -21,11 +21,36 @@ export function HeroSection() {
 
   const sectionRef = useRef<HTMLElement>(null);
   const portraitWrapRef = useRef<HTMLDivElement>(null);
+  const videoWrapRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [revealColor, setRevealColor] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
+  const [videoPaused, setVideoPaused] = useState(false);
+  const [videoMissing, setVideoMissing] = useState(false);
 
   const flagshipAlbum = ALBUMS[0];
   const flagshipTrack = flagshipAlbum.tracks[0];
   const isFlagshipPlaying = isPlaying && currentTrack.id === flagshipTrack.id;
+
+  const handleVideoCanPlay = () => {
+    setVideoReady(true);
+    const video = videoRef.current;
+    if (video && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.pause();
+      setVideoPaused(true);
+    }
+  };
+
+  const toggleHeroVideo = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.play().then(() => setVideoPaused(false)).catch(() => {});
+    } else {
+      video.pause();
+      setVideoPaused(true);
+    }
+  };
 
   // Editorial GSAP entrance & subtle portrait scroll parallax
   useEffect(() => {
@@ -57,6 +82,19 @@ export function HeroSection() {
           },
         });
       }
+
+      if (videoWrapRef.current) {
+        gsap.to(videoWrapRef.current, {
+          yPercent: 12,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+      }
     }, sectionRef);
 
     return () => ctx.revert();
@@ -68,12 +106,69 @@ export function HeroSection() {
       ref={sectionRef}
       className="relative min-h-screen w-full flex flex-col justify-between pt-28 pb-24 sm:pt-32 sm:pb-28 overflow-hidden border-b border-[#f5f4f0]/10"
     >
+      {/* Full-Bleed B&W Editorial Video Backdrop (graceful studio still fallback until /video/hero-noir.mp4 is added) */}
+      <div
+        ref={videoWrapRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-y-12 inset-x-0 overflow-hidden bg-[#050505]"
+      >
+        {/* Subtle monochrome studio still fallback behind scrim */}
+        <img
+          src={ARTIST_PROFILE.heroVideoPoster}
+          alt=""
+          className={`h-full w-full object-cover object-center scale-[1.04] video-noir transition-opacity duration-1000 ${
+            videoReady ? "opacity-0" : "opacity-35"
+          }`}
+        />
+
+        {!videoMissing && (
+          <video
+            ref={videoRef}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster={ARTIST_PROFILE.heroVideoPoster}
+            onCanPlay={handleVideoCanPlay}
+            onError={() => setVideoMissing(true)}
+            className={`absolute inset-0 h-full w-full object-cover object-center scale-[1.03] video-noir ${
+              videoReady ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            <source src={ARTIST_PROFILE.heroVideoWebm} type="video/webm" />
+            <source
+              src={ARTIST_PROFILE.heroVideo}
+              type="video/mp4"
+              onError={() => setVideoMissing(true)}
+            />
+          </video>
+        )}
+
+        {/* Editorial Noir Scrim — preserves crisp typography contrast */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(90deg, rgba(5,5,5,0.88) 0%, rgba(5,5,5,0.68) 46%, rgba(5,5,5,0.52) 100%)",
+          }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(5,5,5,0.72) 0%, transparent 22%, transparent 68%, rgba(5,5,5,0.98) 100%)",
+          }}
+        />
+      </div>
+
       {/* Subtle Ambient Stage Spotlight Depth */}
       <div
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 transition-opacity duration-700"
         style={{
-          background:
-            "radial-gradient(ellipse 68% 55% at 72% 38%, rgba(245,244,240,0.06) 0%, rgba(225,6,0,0.04) 42%, transparent 74%)",
+          background: isPlaying
+            ? "radial-gradient(ellipse 68% 55% at 72% 38%, rgba(245,244,240,0.06) 0%, rgba(225,6,0,0.09) 42%, transparent 74%)"
+            : "radial-gradient(ellipse 68% 55% at 72% 38%, rgba(245,244,240,0.06) 0%, rgba(225,6,0,0.04) 42%, transparent 74%)",
         }}
       />
 
@@ -241,9 +336,22 @@ export function HeroSection() {
           <ArrowDownRight className="h-3.5 w-3.5 text-[#e10600]" />
         </a>
 
-        <span className="hidden sm:inline font-mono text-[10px] tracking-[0.22em] text-[#5d5b57] uppercase">
-          33⅓ RPM · STEREO ANALOG MASTER
-        </span>
+        <div className="flex items-center gap-5">
+          {videoReady && (
+            <button
+              id="hero-video-toggle-btn"
+              type="button"
+              onClick={toggleHeroVideo}
+              className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.22em] text-[#9d9b95] uppercase transition-colors hover:text-[#f5f4f0] cursor-pointer"
+            >
+              <Film className="h-3 w-3 text-[#e10600]" />
+              <span>{videoPaused ? "Play B&W Reel" : "Pause B&W Reel"}</span>
+            </button>
+          )}
+          <span className="hidden sm:inline font-mono text-[10px] tracking-[0.22em] text-[#5d5b57] uppercase">
+            33⅓ RPM · STEREO ANALOG MASTER
+          </span>
+        </div>
       </div>
     </section>
   );

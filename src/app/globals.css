@@ -158,6 +158,12 @@ input[type="range"].studio-range:hover::-webkit-slider-thumb {
   filter: grayscale(0%) contrast(1.04) brightness(1);
 }
 
+/* Full-Bleed B&W Editorial Hero Video Treatment */
+.video-noir {
+  filter: grayscale(100%) contrast(1.22) brightness(0.48);
+  transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* Custom Minimal Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
