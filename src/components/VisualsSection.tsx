@@ -97,7 +97,7 @@ export function VisualsSection() {
               </div>
             </button>
 
-            {/* Studio Session Wide Landscape */}
+            {/* Live Brass & Band Spotlight */}
             <button
               id="gallery-card-1"
               type="button"
@@ -107,7 +107,7 @@ export function VisualsSection() {
               <img
                 src={GALLERY_ITEMS[1].image}
                 alt={GALLERY_ITEMS[1].title}
-                className="h-full w-full object-cover photo-noir group-hover:scale-[1.03]"
+                className="h-full w-full object-cover object-top photo-noir group-hover:scale-[1.03]"
               />
               <div
                 className="pointer-events-none absolute inset-0"
@@ -134,21 +134,22 @@ export function VisualsSection() {
               </div>
             </button>
 
-            {/* Bottom Three Square Editorial Plates */}
+            {/* Editorial Contact Sheet Plates */}
             {GALLERY_ITEMS.slice(2).map((item, idx) => {
               const realIdx = idx + 2;
+              const plateNumber = String(realIdx + 1).padStart(2, "0");
               return (
                 <button
                   key={item.id}
                   id={`gallery-card-${realIdx}`}
                   type="button"
                   onClick={() => setLightboxIdx(realIdx)}
-                  className="group relative md:col-span-4 overflow-hidden bg-[#0b0b0d] text-left cursor-pointer aspect-square"
+                  className="group relative sm:col-span-6 md:col-span-3 overflow-hidden bg-[#0b0b0d] text-left cursor-pointer aspect-[4/5]"
                 >
                   <img
                     src={item.image}
                     alt={item.title}
-                    className="h-full w-full object-cover photo-noir group-hover:scale-[1.04]"
+                    className="h-full w-full object-cover object-top photo-noir group-hover:scale-[1.04]"
                   />
                   <div
                     className="pointer-events-none absolute inset-0"
@@ -162,7 +163,7 @@ export function VisualsSection() {
                   </div>
                   <div className="absolute bottom-4 left-4 right-4">
                     <p className="font-mono text-[9px] tracking-[0.22em] text-[#e10600] uppercase">
-                      PLATE 0{realIdx + 1} · {item.year}
+                      PLATE {plateNumber} · {item.year}
                     </p>
                     <p className="mt-0.5 font-editorial text-xl text-[#f5f4f0]">
                       {item.title}
@@ -187,7 +188,8 @@ export function VisualsSection() {
           >
             <div className="flex items-center justify-between">
               <span className="font-mono text-[11px] tracking-[0.24em] text-[#9d9b95] uppercase">
-                PLATE 0{lightboxIdx + 1} / 0{GALLERY_ITEMS.length} ·{" "}
+                PLATE {String(lightboxIdx + 1).padStart(2, "0")} /{" "}
+                {String(GALLERY_ITEMS.length).padStart(2, "0")} ·{" "}
                 {activeLightbox.credit}
               </span>
               <button

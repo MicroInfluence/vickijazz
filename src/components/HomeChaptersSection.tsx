@@ -30,10 +30,10 @@ const CHAPTERS = [
   {
     index: "03",
     title: "Visual Archive",
-    subtitle: "35mm Contact Sheet",
-    description: `${GALLERY_ITEMS.length} monochrome-to-color stage plates and late-night studio studies with Cinema Lightbox.`,
+    subtitle: "Live & Editorial Plates",
+    description: `${GALLERY_ITEMS.length} monochrome-to-color live performance frames and campaign portraits with Cinema Lightbox.`,
     href: "/visuals",
-    image: GALLERY_ITEMS[1].image,
+    image: "/images/gallery/live-brass-band.jpg",
     meta: "MONOCHROME · COLOR BLOOM",
     icon: Film,
   },
@@ -43,7 +43,7 @@ const CHAPTERS = [
     subtitle: "Shadow, Brass & Nocturne",
     description: "Artist biography, press acclaim, and the studio story behind Nocturne the black American Shorthair.",
     href: "/story",
-    image: "/images/album-obsidian-notes.jpg",
+    image: "/images/gallery/portrait-closeup.jpg",
     meta: "BIOGRAPHY · PRESS QUOTES",
     icon: Sparkles,
   },
@@ -53,7 +53,7 @@ const CHAPTERS = [
     subtitle: "No Stress Entertainment",
     description: "Direct booking brief for festivals, headline residencies, private galas, and sync licensing.",
     href: "/bookings",
-    image: "/images/album-velvet-static.jpg",
+    image: "/images/gallery/live-meak-2025.jpg",
     meta: "DIRECT STUDIO DESK",
     icon: Mail,
   },
@@ -97,7 +97,7 @@ export function HomeChaptersSection() {
                   <img
                     src={chapter.image}
                     alt={chapter.title}
-                    className="h-full w-full object-cover photo-noir group-hover:scale-[1.04]"
+                    className="h-full w-full object-cover object-top photo-noir group-hover:scale-[1.04]"
                   />
                   <div
                     className="pointer-events-none absolute inset-0"

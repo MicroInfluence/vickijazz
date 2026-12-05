@@ -62,11 +62,11 @@ export function StorySection() {
 
           {/* RIGHT: ARTIST STATS, NOCTURNE MUSE & EPK ACTIONS */}
           <div className="lg:col-span-5 space-y-6">
-            {/* Editorial Stage Portrait */}
+            {/* Editorial Press Portrait */}
             <div className="group relative aspect-[4/5] w-full overflow-hidden border border-[#f5f4f0]/10 bg-[#0b0b0d]">
               <img
-                src={ARTIST_PROFILE.heroPhoto}
-                alt="VickiJazz performing live"
+                src={ARTIST_PROFILE.pressPortrait}
+                alt="VickiJazz editorial press portrait"
                 className="h-full w-full object-cover object-top photo-noir group-hover:scale-[1.03]"
               />
               <div
@@ -86,10 +86,30 @@ export function StorySection() {
                   </p>
                 </div>
                 <span className="font-mono text-[9px] tracking-[0.18em] text-[#9d9b95] uppercase">
-                  {ARTIST_PROFILE.heroCredit}
+                  {ARTIST_PROFILE.pressPortraitCredit}
                 </span>
               </div>
             </div>
+
+            {/* Live & Campaign Contact Strip */}
+            <Link
+              href="/visuals"
+              className="group grid grid-cols-3 gap-2 border border-[#f5f4f0]/10 bg-[#0b0b0d] p-2 hover:border-[#f5f4f0]/30 transition-colors"
+            >
+              {[
+                { src: "/images/gallery/live-brass-band.jpg", alt: "VickiJazz with live brass band" },
+                { src: "/images/gallery/live-meak-2025.jpg", alt: "VickiJazz live at MEAK 2025" },
+                { src: "/images/gallery/editorial-pool-cross.jpg", alt: "VickiJazz editorial portrait" },
+              ].map((thumb) => (
+                <div key={thumb.src} className="aspect-square overflow-hidden bg-[#050505]">
+                  <img
+                    src={thumb.src}
+                    alt={thumb.alt}
+                    className="h-full w-full object-cover object-top photo-noir group-hover:scale-[1.04]"
+                  />
+                </div>
+              ))}
+            </Link>
 
             {/* Nocturne Studio Muse Card */}
             <div className="border border-[#f5f4f0]/10 bg-[#0b0b0d] p-6 flex items-center gap-5">
