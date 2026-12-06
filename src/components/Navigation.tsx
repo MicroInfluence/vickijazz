@@ -3,8 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Menu, RotateCcw, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowUpRight, Menu, Volume2, VolumeX, X } from "lucide-react";
 import { ARTIST_PROFILE } from "@/data/vickyjazz";
 import { useAudioEngine } from "@/context/AudioContext";
 
@@ -18,15 +17,31 @@ const NAV_LINKS = [
 
 export function Navigation() {
   const pathname = usePathname();
-  const { isPlaying, isMuted, toggleMute, togglePlay, replayIntro } = useAudioEngine();
+  const { isPlaying, isMuted, toggleMute, togglePlay } = useAudioEngine();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Lock body scroll & handle Escape while mobile drawer is open
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [mobileOpen]);
 
   const isHome = pathname === "/";
 
@@ -34,19 +49,19 @@ export function Navigation() {
     <>
       <header
         id="main-navigation"
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
           scrolled || !isHome
-            ? "bg-[#050505]/86 backdrop-blur-xl border-b border-[#f5f4f0]/10 py-4"
-            : "bg-transparent py-6"
+            ? "bg-[#050505]/90 backdrop-blur-xl border-b border-[#f5f4f0]/10 py-3.5 sm:py-4"
+            : "bg-transparent py-5 sm:py-6"
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 sm:px-10">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-10">
           {/* Editorial Wordmark */}
           <Link
             href="/"
             id="nav-brand-link"
             onClick={() => setMobileOpen(false)}
-            className="group flex items-center gap-3 focus:outline-none"
+            className="group flex items-center gap-3 focus:outline-none touch-manipulation"
           >
             <span
               className={`h-2 w-2 rounded-full transition-colors duration-500 ${
@@ -80,23 +95,12 @@ export function Navigation() {
           </nav>
 
           {/* Right Studio Utility Controls */}
-          <div className="flex items-center gap-3 sm:gap-4">
-            <button
-              id="nav-replay-intro-btn"
-              type="button"
-              onClick={replayIntro}
-              title="Replay 3D Black Cat Intro"
-              className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.2em] text-[#9d9b95] uppercase transition-colors hover:text-[#f5f4f0] cursor-pointer"
-            >
-              <RotateCcw className="h-3 w-3" />
-              <span>3D Intro</span>
-            </button>
-
+          <div className="flex items-center gap-2.5 sm:gap-4">
             <button
               id="nav-audio-toggle-btn"
               type="button"
               onClick={() => (isPlaying ? toggleMute() : togglePlay())}
-              className="inline-flex items-center gap-2 border border-[#f5f4f0]/15 px-3.5 py-2 font-mono text-[10px] tracking-[0.2em] text-[#f5f4f0] uppercase transition-colors hover:border-[#f5f4f0]/45 cursor-pointer"
+              className="inline-flex h-10 sm:h-auto items-center gap-2 border border-[#f5f4f0]/15 px-3.5 py-2 font-mono text-[10px] tracking-[0.2em] text-[#f5f4f0] uppercase transition-colors hover:border-[#f5f4f0]/45 cursor-pointer touch-manipulation"
               aria-label={isPlaying && !isMuted ? "Mute audio" : "Play audio"}
             >
               {isPlaying && !isMuted ? (
@@ -112,34 +116,67 @@ export function Navigation() {
               )}
             </button>
 
-            {/* Mobile Menu Button */}
+            {/* Mobile Hamburger Button (44px touch target, Android-safe) */}
             <button
               id="nav-mobile-menu-btn"
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="inline-flex md:hidden items-center justify-center border border-[#f5f4f0]/15 p-2 text-[#f5f4f0]"
-              aria-label="Toggle Menu"
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-nav-drawer"
+              aria-label={mobileOpen ? "Close Menu" : "Open Menu"}
+              className="inline-flex md:hidden h-11 w-11 items-center justify-center border border-[#f5f4f0]/20 bg-[#050505]/70 text-[#f5f4f0] active:border-[#e10600] active:bg-[#e10600] touch-manipulation select-none cursor-pointer"
             >
-              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Fullscreen Editorial Overlay */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-30 flex flex-col justify-between bg-[#050505]/98 px-8 pt-28 pb-28 backdrop-blur-xl md:hidden overflow-y-auto"
-          >
-            <nav className="flex flex-col gap-5" aria-label="Mobile navigation">
+      {/* Mobile Fullscreen Editorial Drawer (above film grain & audio dock) */}
+      {mobileOpen && (
+        <div
+          id="mobile-nav-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation menu"
+          data-lenis-prevent
+          className="fixed inset-0 z-[70] flex flex-col justify-between bg-[#050505] px-6 pb-10 pt-5 md:hidden overflow-y-auto overscroll-contain"
+        >
+          <div>
+            {/* Drawer Top Bar */}
+            <div className="flex items-center justify-between pb-6 border-b border-[#f5f4f0]/10">
               <Link
                 href="/"
                 onClick={() => setMobileOpen(false)}
-                className="flex items-baseline gap-4 border-b border-[#f5f4f0]/10 pb-3.5"
+                className="flex items-center gap-3 touch-manipulation"
+              >
+                <span
+                  className={`h-2 w-2 rounded-full ${
+                    isPlaying ? "bg-[#e10600]" : "bg-[#f5f4f0]/40"
+                  }`}
+                />
+                <span className="font-editorial text-2xl font-semibold tracking-[-0.02em] text-[#f5f4f0]">
+                  VICKI<span className="italic font-normal">JAZZ</span>
+                </span>
+              </Link>
+
+              <button
+                id="nav-mobile-close-btn"
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                aria-label="Close Menu"
+                className="inline-flex h-11 w-11 items-center justify-center border border-[#f5f4f0]/25 bg-[#0b0b0d] text-[#f5f4f0] active:bg-[#e10600] touch-manipulation cursor-pointer"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            {/* Primary Page Links */}
+            <nav className="mt-8 flex flex-col gap-4" aria-label="Mobile pages">
+              <Link
+                href="/"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-baseline gap-4 border-b border-[#f5f4f0]/10 pb-3.5 touch-manipulation"
               >
                 <span className="font-mono text-xs text-[#e10600]">00</span>
                 <span
@@ -150,6 +187,7 @@ export function Navigation() {
                   Home
                 </span>
               </Link>
+
               {NAV_LINKS.map((link, idx) => {
                 const active = pathname === link.href;
                 return (
@@ -157,7 +195,7 @@ export function Navigation() {
                     key={link.href}
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
-                    className="flex items-baseline gap-4 border-b border-[#f5f4f0]/10 pb-3.5"
+                    className="flex items-baseline gap-4 border-b border-[#f5f4f0]/10 pb-3.5 touch-manipulation"
                   >
                     <span className="font-mono text-xs text-[#e10600]">
                       0{idx + 1}
@@ -173,39 +211,31 @@ export function Navigation() {
                 );
               })}
             </nav>
+          </div>
 
-            <div className="mt-8 space-y-5">
-              <div className="flex flex-wrap gap-4 border-t border-[#f5f4f0]/10 pt-5">
-                {ARTIST_PROFILE.socials.map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={() => setMobileOpen(false)}
-                    className="inline-flex items-center gap-1 font-mono text-[10px] tracking-[0.2em] text-[#9d9b95] uppercase hover:text-[#f5f4f0]"
-                  >
-                    <span>{s.label}</span>
-                    <ArrowUpRight className="h-3 w-3 text-[#e10600]" />
-                  </a>
-                ))}
-              </div>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  replayIntro();
-                }}
-                className="inline-flex w-fit items-center gap-2 font-mono text-xs tracking-[0.22em] text-[#9d9b95] uppercase"
-              >
-                <RotateCcw className="h-3.5 w-3.5 text-[#e10600]" />
-                <span>Replay 3D Cat Stage</span>
-              </button>
+          {/* Drawer Footer Socials & Management */}
+          <div className="mt-10 space-y-5 border-t border-[#f5f4f0]/10 pt-6">
+            <p className="font-mono text-[10px] tracking-[0.24em] text-[#5d5b57] uppercase">
+              STREAM &amp; FOLLOW · {ARTIST_PROFILE.management}
+            </p>
+            <div className="flex flex-wrap gap-x-5 gap-y-3">
+              {ARTIST_PROFILE.socials.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => setMobileOpen(false)}
+                  className="inline-flex items-center gap-1 font-mono text-[11px] tracking-[0.2em] text-[#9d9b95] uppercase hover:text-[#f5f4f0] touch-manipulation"
+                >
+                  <span>{s.label}</span>
+                  <ArrowUpRight className="h-3 w-3 text-[#e10600]" />
+                </a>
+              ))}
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </div>
+      )}
     </>
   );
 }

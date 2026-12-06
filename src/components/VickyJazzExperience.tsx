@@ -1,22 +1,11 @@
 "use client";
 
 import React from "react";
-import dynamic from "next/dynamic";
 import { AudioProvider, useAudioEngine } from "@/context/AudioContext";
 import { SmoothScrollProvider } from "./SmoothScrollProvider";
 import { Navigation } from "./Navigation";
 import { Footer } from "./Footer";
 import { AudioPlayerDock } from "./AudioPlayerDock";
-
-const CatPreloader = dynamic(
-  () => import("./three/CatPreloader").then((m) => m.CatPreloader),
-  { ssr: false }
-);
-
-const CatCompanion = dynamic(
-  () => import("./three/CatCompanion").then((m) => m.CatCompanion),
-  { ssr: false }
-);
 
 function ExperienceShell({ children }: { children: React.ReactNode }) {
   const { afterHoursMode, isPlaying } = useAudioEngine();
@@ -31,9 +20,6 @@ function ExperienceShell({ children }: { children: React.ReactNode }) {
         aria-hidden="true"
       />
 
-      {/* Act 1: Fullscreen 3D Black American Shorthair Preloader */}
-      <CatPreloader />
-
       {/* Persistent Editorial Navigation */}
       <Navigation />
 
@@ -42,9 +28,6 @@ function ExperienceShell({ children }: { children: React.ReactNode }) {
 
       {/* Shared Editorial Footer */}
       <Footer />
-
-      {/* Act 2: Persistent Interactive 3D Black Cat Companion */}
-      <CatCompanion />
 
       {/* Persistent Studio Console Audio Player */}
       <AudioPlayerDock />

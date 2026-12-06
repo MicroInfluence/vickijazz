@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDownRight, Disc3, Film, Pause, Play, Sparkles } from "lucide-react";
+import { ArrowDownRight, Disc3, Film, Pause, Play } from "lucide-react";
 import { ALBUMS, ARTIST_PROFILE } from "@/data/vickyjazz";
 import { useAudioEngine } from "@/context/AudioContext";
 
@@ -16,8 +16,6 @@ export function HeroSection() {
     isPlaying,
     playTrack,
     introComplete,
-    catMode,
-    setCatMode,
   } = useAudioEngine();
 
   const sectionRef = useRef<HTMLElement>(null);
@@ -308,28 +306,6 @@ export function HeroSection() {
                     {ARTIST_PROFILE.heroCredit}
                   </span>
                 </div>
-              </div>
-
-              {/* Interactive Nocturne Companion Toggle Note below Portrait */}
-              <div className="mt-4 flex items-center justify-between text-[#9d9b95]">
-                <span className="font-mono text-[10px] tracking-[0.2em] uppercase">
-                  STUDIO MUSE · NOCTURNE (3D)
-                </span>
-                <button
-                  id="hero-cat-prowl-trigger"
-                  type="button"
-                  onClick={() =>
-                    setCatMode(catMode === "prowl" ? "perched" : "prowl")
-                  }
-                  className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.2em] text-[#f5f4f0]/80 uppercase transition-colors hover:text-[#e10600] cursor-pointer"
-                >
-                  <Sparkles className="h-3 w-3 text-[#e10600]" />
-                  <span>
-                    {catMode === "prowl"
-                      ? "Call Cat to Perch"
-                      : "Let Cat Prowl Ledge"}
-                  </span>
-                </button>
               </div>
             </div>
           </div>

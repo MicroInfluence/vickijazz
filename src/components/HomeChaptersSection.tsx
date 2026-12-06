@@ -77,8 +77,8 @@ export function HomeChaptersSection() {
           </div>
 
           <p className="max-w-md text-sm leading-relaxed text-[#9d9b95]">
-            Navigate each room of the VickiJazz catalog. Audio and Nocturne remain live
-            as you move between pages.
+            Navigate each room of the VickiJazz catalog. Music playback stays live as
+            you move between pages.
           </p>
         </div>
 

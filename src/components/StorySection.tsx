@@ -4,10 +4,8 @@ import React from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ARTIST_PROFILE } from "@/data/vickyjazz";
-import { useAudioEngine } from "@/context/AudioContext";
 
 export function StorySection() {
-  const { setCatMode, catMode, replayIntro } = useAudioEngine();
 
   return (
     <section id="story" className="relative pt-32 pb-24 sm:pt-36 sm:pb-32">
@@ -125,28 +123,11 @@ export function StorySection() {
                   STUDIO EMBLEM · {ARTIST_PROFILE.museBreed}
                 </p>
                 <p className="mt-1 font-editorial text-2xl text-[#f5f4f0]">
-                  Nocturne: Interactive 3D Companion
+                  Nocturne
                 </p>
-                <div className="mt-2.5 flex flex-wrap gap-4">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setCatMode(catMode === "prowl" ? "perched" : "prowl")
-                    }
-                    className="font-mono text-[10px] tracking-[0.2em] text-[#f5f4f0]/80 underline underline-offset-4 decoration-[#e10600] hover:text-[#f5f4f0] uppercase cursor-pointer"
-                  >
-                    {catMode === "prowl"
-                      ? "Return to Studio Perch"
-                      : "Walk Across Stage Ledge"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={replayIntro}
-                    className="font-mono text-[10px] tracking-[0.2em] text-[#9d9b95] hover:text-[#f5f4f0] uppercase cursor-pointer"
-                  >
-                    Replay 3D Intro →
-                  </button>
-                </div>
+                <p className="mt-1 font-mono text-[10px] tracking-[0.18em] text-[#9d9b95] uppercase">
+                  Interactive 3D Edition · Returning Soon
+                </p>
               </div>
             </div>
 

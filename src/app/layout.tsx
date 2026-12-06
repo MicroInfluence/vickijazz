@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import { VickyJazzExperience } from "@/components/VickyJazzExperience";
+import { ARTIST_LINKS, ARTIST_PROFILE, TOUR_DATES } from "@/data/vickyjazz";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -23,21 +25,129 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "VICKIJAZZ | Official Archive, Discography & Live Experience",
-  description:
-    "The official digital archive of VickiJazz. Explore multi-album neo-jazz and soul discography, live stage visuals, tour dates, and an interactive 3D studio experience.",
-  keywords: ["VickiJazz", "Jazz", "Neo-Soul", "Discography", "Live Music", "Albums", "EPK"],
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${SITE_NAME} | Official Music, Live Shows & Archive`,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  keywords: [
+    "VickiJazz",
+    "VickiJazz Music",
+    "VickiJazz Live 2.0",
+    "No Stress Entertainment",
+    "SMILE AGAIN",
+    "Bayelsa",
+    "Afro-Fusion",
+    "Nigerian Music",
+    "Lagos Live Music",
+    "EPK",
+  ],
+  authors: [
+    { name: ARTIST_PROFILE.management },
+    { name: "MicroInfluence", url: "https://microinfluence.com.ng" },
+  ],
+  creator: "MicroInfluence",
+  publisher: ARTIST_PROFILE.management,
+  category: "music",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: "VICKIJAZZ | Official Archive & Discography",
-    description:
-      "Official catalog of VickiJazz managed by No Stress Entertainment. Stream SMILE AGAIN, VICKIJAZZ EP, Bayelsa, Butterflies, and live archives.",
     type: "website",
+    locale: "en_NG",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: `${SITE_NAME} | Official Music, Live Shows & Archive`,
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "VICKIJAZZ Official Music, Live Shows & Archive",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_NAME} | Official Music, Live Shows & Archive`,
+    description: SITE_DESCRIPTION,
+    images: ["/twitter-image"],
   },
 };
 
 export const viewport: Viewport = {
   themeColor: "#050505",
   colorScheme: "dark",
+  width: "device-width",
+  initialScale: 1,
+};
+
+const upcomingEvent = TOUR_DATES[0];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MusicGroup",
+      name: "VickiJazz",
+      alternateName: "VICKIJAZZ",
+      url: SITE_URL,
+      image: `${SITE_URL}/opengraph-image`,
+      description: SITE_DESCRIPTION,
+      genre: ["Afro-fusion", "Afrobeats", "Soul", "Jazz"],
+      sameAs: Object.values(ARTIST_LINKS),
+      foundingLocation: {
+        "@type": "Place",
+        name: "Nigeria",
+      },
+    },
+    ...(upcomingEvent
+      ? [
+          {
+            "@type": "MusicEvent",
+            name: upcomingEvent.title,
+            startDate: "2026-12-23T18:00:00+01:00",
+            eventStatus: "https://schema.org/EventScheduled",
+            eventAttendanceMode:
+              "https://schema.org/OfflineEventAttendanceMode",
+            image: `${SITE_URL}${upcomingEvent.poster || "/opengraph-image"}`,
+            location: {
+              "@type": "Place",
+              name: upcomingEvent.venue,
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: "Obele Street",
+                addressLocality: "Yenagoa",
+                addressRegion: "Bayelsa",
+                addressCountry: "NG",
+              },
+            },
+            performer: {
+              "@type": "MusicGroup",
+              name: "VickiJazz",
+            },
+            organizer: {
+              "@type": "Organization",
+              name: "No Stress Entertainment",
+            },
+          },
+        ]
+      : []),
+  ],
 };
 
 export default function RootLayout({
@@ -51,6 +161,10 @@ export default function RootLayout({
       className={`${cormorant.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} dark scroll-smooth antialiased`}
     >
       <body className="min-h-screen bg-[#050505] text-[#f5f4f0] selection:bg-[#e10600] selection:text-[#f5f4f0] overflow-x-hidden">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <VickyJazzExperience>{children}</VickyJazzExperience>
       </body>
     </html>

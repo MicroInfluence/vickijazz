@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { StorySection } from "@/components/StorySection";
 
 export const metadata: Metadata = {
-  title: "Story & EPK | VICKIJAZZ",
+  title: "Story & EPK",
   description:
-    "Biography, press acclaim, and the studio story behind VickiJazz and Nocturne, the black American Shorthair muse.",
+    "Biography, press acclaim, and official EPK for VickiJazz managed by No Stress Entertainment.",
+  alternates: { canonical: "/story" },
 };
 
 export default function StoryPage() {

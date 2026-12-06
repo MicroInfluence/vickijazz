@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef } from "react";
 import {
-  Cat,
   Pause,
   Play,
   SkipBack,
@@ -10,7 +9,7 @@ import {
   Volume2,
   VolumeX,
 } from "lucide-react";
-import { CatCompanionMode, useAudioEngine } from "@/context/AudioContext";
+import { useAudioEngine } from "@/context/AudioContext";
 
 function formatSeconds(sec: number) {
   if (!Number.isFinite(sec) || sec <= 0) return "0:00";
@@ -28,8 +27,6 @@ export function AudioPlayerDock() {
     duration,
     volume,
     isMuted,
-    catMode,
-    setCatMode,
     togglePlay,
     nextTrack,
     prevTrack,
@@ -82,12 +79,6 @@ export function AudioPlayerDock() {
     rafId = requestAnimationFrame(render);
     return () => cancelAnimationFrame(rafId);
   }, [audioMetricsRef]);
-
-  const cycleCatMode = () => {
-    const order: CatCompanionMode[] = ["perched", "prowl", "hidden"];
-    const next = order[(order.indexOf(catMode) + 1) % order.length];
-    setCatMode(next);
-  };
 
   return (
     <aside
@@ -180,7 +171,7 @@ export function AudioPlayerDock() {
           </div>
         </div>
 
-        {/* RIGHT: Live Crimson Visualizer + Volume + 3D Cat Mode Switcher */}
+        {/* RIGHT: Live Crimson Visualizer + Volume */}
         <div className="hidden md:flex items-center justify-end gap-5 w-[32%]">
           <canvas
             ref={canvasRef}
@@ -214,29 +205,6 @@ export function AudioPlayerDock() {
               className="studio-range w-16"
             />
           </div>
-
-          <button
-            id="dock-cat-mode-btn"
-            type="button"
-            onClick={cycleCatMode}
-            title="Switch 3D Black Cat companion mode (Perch / Prowl / Hide)"
-            className={`inline-flex items-center gap-1.5 border px-2.5 py-1.5 font-mono text-[9px] tracking-[0.18em] uppercase transition-colors cursor-pointer ${
-              catMode === "hidden"
-                ? "border-[#f5f4f0]/12 text-[#5d5b57] hover:text-[#f5f4f0]"
-                : "border-[#f5f4f0]/22 text-[#f5f4f0] hover:border-[#e10600]"
-            }`}
-          >
-            <Cat
-              className={`h-3 w-3 ${
-                catMode === "hidden"
-                  ? "text-[#5d5b57]"
-                  : isPlaying
-                  ? "text-[#e10600]"
-                  : "text-[#f5a623]"
-              }`}
-            />
-            <span>{catMode}</span>
-          </button>
         </div>
       </div>
     </aside>
