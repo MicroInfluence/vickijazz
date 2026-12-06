@@ -9,6 +9,7 @@ export interface NocturneCanvasProps {
   previewCrimson?: boolean;
   revealProgress?: number; // 0..1 emergence from darkness
   interactiveFlash?: number; // increment to trigger instant crimson blink flash
+  onAssetReady?: () => void;
   className?: string;
 }
 
@@ -160,10 +161,17 @@ export function NocturneCanvas({
   previewCrimson = false,
   revealProgress = 1,
   interactiveFlash = 0,
+  onAssetReady,
   className = "",
 }: NocturneCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const onAssetReadyRef = useRef(onAssetReady);
+  const [glReady, setGlReady] = useState(false);
   const [fallbackMode, setFallbackMode] = useState(false);
+
+  useEffect(() => {
+    onAssetReadyRef.current = onAssetReady;
+  }, [onAssetReady]);
 
   const propsRef = useRef({
     afterHoursMode,
@@ -264,19 +272,34 @@ export function NocturneCanvas({
     );
 
     let textureReady = false;
+    let firstFrameDrawn = false;
     let disposed = false;
+
+    const handleContextLost = (e: Event) => {
+      e.preventDefault();
+      if (!disposed) {
+        setGlReady(false);
+        setFallbackMode(true);
+      }
+    };
+    canvas.addEventListener("webglcontextlost", handleContextLost);
 
     const img = new Image();
     img.crossOrigin = "anonymous";
+    img.decoding = "async";
     img.src = "/images/nocturne-cutout.png";
     img.onload = () => {
       if (disposed) return;
       gl.bindTexture(gl.TEXTURE_2D, texture);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
       textureReady = true;
+      onAssetReadyRef.current?.();
     };
     img.onerror = () => {
-      if (!disposed) setFallbackMode(true);
+      if (!disposed) {
+        setFallbackMode(true);
+        onAssetReadyRef.current?.();
+      }
     };
 
     const syncSize = () => {
@@ -385,6 +408,11 @@ export function NocturneCanvas({
         gl.uniform1f(uAfterHours, smoothAfterHours);
 
         gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+        if (!firstFrameDrawn) {
+          firstFrameDrawn = true;
+          setGlReady(true);
+        }
       }
 
       rafId = requestAnimationFrame(render);
@@ -396,6 +424,7 @@ export function NocturneCanvas({
       disposed = true;
       cancelAnimationFrame(rafId);
       ro.disconnect();
+      canvas.removeEventListener("webglcontextlost", handleContextLost);
       gl.deleteTexture(texture);
       gl.deleteBuffer(posBuf);
       gl.deleteProgram(program);
@@ -404,22 +433,29 @@ export function NocturneCanvas({
     };
   }, [audioMetricsRef]);
 
-  if (fallbackMode) {
-    return (
+  return (
+    <div className={`relative h-full w-full select-none ${className}`}>
+      {/* Immediate eager image base so Nocturne never renders blank while WebGL initializes or if context drops */}
       <img
         src="/images/nocturne-cutout.png"
         alt="Nocturne, black American Shorthair studio guardian"
-        className={`h-full w-full object-contain select-none ${className}`}
+        loading="eager"
+        decoding="sync"
+        fetchPriority="high"
+        onLoad={() => onAssetReadyRef.current?.()}
+        style={{ opacity: glReady && !fallbackMode ? 0 : Math.max(0.25, revealProgress) }}
+        className="h-full w-full object-contain select-none transition-opacity duration-200"
         draggable={false}
       />
-    );
-  }
 
-  return (
-    <canvas
-      ref={canvasRef}
-      aria-label="Nocturne, interactive black American Shorthair studio guardian"
-      className={`h-full w-full block select-none ${className}`}
-    />
+      {!fallbackMode && (
+        <canvas
+          ref={canvasRef}
+          aria-hidden="true"
+          style={{ opacity: glReady ? 1 : 0 }}
+          className="absolute inset-0 h-full w-full block select-none transition-opacity duration-200"
+        />
+      )}
+    </div>
   );
 }

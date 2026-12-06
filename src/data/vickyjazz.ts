@@ -46,6 +46,7 @@ export interface TourDate {
   presenter?: string;
   inquiriesPhone?: string;
   poster?: string;
+  ticketUrl?: string;
   status: "TICKETS" | "FEW LEFT" | "SOLD OUT" | "RSVP";
 }
 
@@ -378,7 +379,8 @@ export const TOUR_DATES: TourDate[] = [
     presenter: "Packaged by No Stress Ent. × Inimex Ent.",
     inquiriesPhone: "+234 803 0834 373",
     poster: "/images/event-vickijazz-live-2.jpg",
-    status: "RSVP",
+    ticketUrl: "https://nostressentertainment.com/events/vickijazz-live-2",
+    status: "TICKETS",
   },
 ];
 

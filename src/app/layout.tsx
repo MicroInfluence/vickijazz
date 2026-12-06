@@ -143,7 +143,18 @@ const jsonLd = {
             organizer: {
               "@type": "Organization",
               name: "No Stress Entertainment",
+              url: "https://nostressentertainment.com",
             },
+            ...(upcomingEvent.ticketUrl
+              ? {
+                  url: upcomingEvent.ticketUrl,
+                  offers: {
+                    "@type": "Offer",
+                    url: upcomingEvent.ticketUrl,
+                    availability: "https://schema.org/InStock",
+                  },
+                }
+              : {}),
           },
         ]
       : []),
@@ -160,6 +171,14 @@ export default function RootLayout({
       lang="en"
       className={`${cormorant.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} dark scroll-smooth antialiased`}
     >
+      <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/images/nocturne-cutout.png"
+          fetchPriority="high"
+        />
+      </head>
       <body className="min-h-screen bg-[#050505] text-[#f5f4f0] selection:bg-[#e10600] selection:text-[#f5f4f0] overflow-x-clip">
         <script
           type="application/ld+json"

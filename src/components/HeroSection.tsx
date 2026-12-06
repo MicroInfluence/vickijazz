@@ -22,6 +22,7 @@ export function HeroSection() {
   const portraitWrapRef = useRef<HTMLDivElement>(null);
   const videoWrapRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const userPausedRef = useRef(false);
   const [revealColor, setRevealColor] = useState(false);
   const [videoPaused, setVideoPaused] = useState(false);
 
@@ -29,7 +30,7 @@ export function HeroSection() {
   const flagshipTrack = flagshipAlbum.tracks[0];
   const isFlagshipPlaying = isPlaying && currentTrack.id === flagshipTrack.id;
 
-  // Ensure muted autoplay on desktop & mobile (including cached/hydrated video)
+  // Ensure muted autoplay & smooth stall/loop recovery on desktop & mobile
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
@@ -44,17 +45,32 @@ export function HeroSection() {
     }
 
     const attemptPlay = () => {
+      if (userPausedRef.current || !video.paused) return;
       video.muted = true;
       video.play().catch(() => {});
+    };
+
+    const handleEnded = () => {
+      if (userPausedRef.current) return;
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    };
+
+    const handleVisibility = () => {
+      if (document.visibilityState === "visible" && !userPausedRef.current) {
+        attemptPlay();
+      }
     };
 
     attemptPlay();
     video.addEventListener("loadeddata", attemptPlay);
     video.addEventListener("canplay", attemptPlay);
+    video.addEventListener("ended", handleEnded);
+    document.addEventListener("visibilitychange", handleVisibility);
 
     // Fallback unlock on first tap/click if mobile browser deferred autoplay
     const unlockOnGesture = () => {
-      if (video.paused) {
+      if (video.paused && !userPausedRef.current) {
         attemptPlay();
       }
       window.removeEventListener("touchstart", unlockOnGesture);
@@ -66,6 +82,8 @@ export function HeroSection() {
     return () => {
       video.removeEventListener("loadeddata", attemptPlay);
       video.removeEventListener("canplay", attemptPlay);
+      video.removeEventListener("ended", handleEnded);
+      document.removeEventListener("visibilitychange", handleVisibility);
       window.removeEventListener("touchstart", unlockOnGesture);
       window.removeEventListener("pointerdown", unlockOnGesture);
     };
@@ -75,8 +93,10 @@ export function HeroSection() {
     const video = videoRef.current;
     if (!video) return;
     if (video.paused) {
+      userPausedRef.current = false;
       video.play().then(() => setVideoPaused(false)).catch(() => {});
     } else {
+      userPausedRef.current = true;
       video.pause();
       setVideoPaused(true);
     }
@@ -145,6 +165,7 @@ export function HeroSection() {
         <video
           ref={videoRef}
           src={ARTIST_PROFILE.heroVideo}
+          poster="/images/hero-video-poster.jpg"
           autoPlay
           muted
           loop

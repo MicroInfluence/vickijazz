@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Volume2, VolumeX } from "lucide-react";
 import { useAudioEngine } from "@/context/AudioContext";
@@ -10,20 +10,30 @@ export function NocturnePreloader() {
   const { introComplete, completeIntro, audioMetricsRef } = useAudioEngine();
   const [progress, setProgress] = useState(0);
   const [hoveredSound, setHoveredSound] = useState(false);
+  const assetReadyRef = useRef(false);
+
+  const handleAssetReady = useCallback(() => {
+    assetReadyRef.current = true;
+  }, []);
 
   const ready = progress >= 100;
 
-  // Fast, crisp 1.85s studio spotlight emergence
+  // Studio spotlight emergence: gates final 92% -> 100% until cat cutout loads (3.5s max cap)
   useEffect(() => {
     if (introComplete) return;
 
     const start = performance.now();
-    const duration = 1850;
+    const minDuration = 1850;
+    const maxWait = 3500;
     let rafId = 0;
 
     const tick = (now: number) => {
       const elapsed = now - start;
-      const pct = Math.min(100, Math.round((elapsed / duration) * 100));
+      const rawPct = Math.min(100, Math.round((elapsed / minDuration) * 100));
+      const pct =
+        !assetReadyRef.current && elapsed < maxWait
+          ? Math.min(92, rawPct)
+          : rawPct;
       setProgress(pct);
       if (pct < 100) {
         rafId = requestAnimationFrame(tick);
@@ -108,6 +118,7 @@ export function NocturnePreloader() {
                 afterHoursMode={hoveredSound}
                 previewCrimson={hoveredSound}
                 revealProgress={revealFactor}
+                onAssetReady={handleAssetReady}
               />
 
               {/* Grounded Studio Contact Shadow */}
