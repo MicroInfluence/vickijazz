@@ -2,10 +2,12 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Cat, RotateCcw } from "lucide-react";
 import { ARTIST_PROFILE } from "@/data/vickyjazz";
+import { useAudioEngine } from "@/context/AudioContext";
 
 export function StorySection() {
+  const { catMode, setCatMode, replayIntro } = useAudioEngine();
 
   return (
     <section id="story" className="relative pt-32 pb-24 sm:pt-36 sm:pb-32">
@@ -110,24 +112,47 @@ export function StorySection() {
             </Link>
 
             {/* Nocturne Studio Muse Card */}
-            <div className="border border-[#f5f4f0]/10 bg-[#0b0b0d] p-6 flex items-center gap-5">
-              <div className="h-20 w-20 shrink-0 overflow-hidden bg-[#050505]">
-                <img
-                  src="/images/album-obsidian-notes.jpg"
-                  alt="Nocturne, black American Shorthair studio muse"
-                  className="h-full w-full object-cover object-left"
-                />
+            <div className="border border-[#f5f4f0]/10 bg-[#0b0b0d] p-6 space-y-4">
+              <div className="flex items-center gap-5">
+                <div className="h-20 w-20 shrink-0 overflow-hidden bg-[#050505] border border-[#f5f4f0]/10 flex items-center justify-center p-1">
+                  <img
+                    src="/images/nocturne-cutout.png"
+                    alt="Nocturne, black American Shorthair studio muse"
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="font-mono text-[10px] tracking-[0.22em] text-[#e10600] uppercase">
+                    STUDIO EMBLEM · {ARTIST_PROFILE.museBreed}
+                  </p>
+                  <p className="mt-1 font-editorial text-2xl text-[#f5f4f0]">
+                    Nocturne
+                  </p>
+                  <p className="mt-1 font-mono text-[10px] tracking-[0.18em] text-[#9d9b95] uppercase">
+                    Audio-Reactive Guardian · {catMode === "hidden" ? "Hidden" : catMode === "prowl" ? "Prowling" : "Perched"}
+                  </p>
+                </div>
               </div>
-              <div className="min-w-0 flex-1">
-                <p className="font-mono text-[10px] tracking-[0.22em] text-[#e10600] uppercase">
-                  STUDIO EMBLEM · {ARTIST_PROFILE.museBreed}
-                </p>
-                <p className="mt-1 font-editorial text-2xl text-[#f5f4f0]">
-                  Nocturne
-                </p>
-                <p className="mt-1 font-mono text-[10px] tracking-[0.18em] text-[#9d9b95] uppercase">
-                  Interactive 3D Edition · Returning Soon
-                </p>
+
+              <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-[#f5f4f0]/10">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setCatMode(catMode === "hidden" ? "perched" : "hidden")
+                  }
+                  className="inline-flex items-center gap-1.5 border border-[#f5f4f0]/15 px-3 py-2 font-mono text-[10px] tracking-[0.18em] text-[#f5f4f0]/85 uppercase transition-colors hover:border-[#e10600] cursor-pointer"
+                >
+                  <Cat className="h-3 w-3 text-[#e10600]" />
+                  <span>{catMode === "hidden" ? "Summon Nocturne" : "Hide Guardian"}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={replayIntro}
+                  className="inline-flex items-center gap-1.5 border border-[#f5f4f0]/15 px-3 py-2 font-mono text-[10px] tracking-[0.18em] text-[#9d9b95] uppercase transition-colors hover:border-[#f5f4f0]/40 hover:text-[#f5f4f0] cursor-pointer"
+                >
+                  <RotateCcw className="h-3 w-3" />
+                  <span>Replay Studio Intro</span>
+                </button>
               </div>
             </div>
 

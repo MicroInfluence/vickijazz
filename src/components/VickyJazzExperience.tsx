@@ -6,6 +6,8 @@ import { SmoothScrollProvider } from "./SmoothScrollProvider";
 import { Navigation } from "./Navigation";
 import { Footer } from "./Footer";
 import { AudioPlayerDock } from "./AudioPlayerDock";
+import { NocturnePreloader } from "./nocturne/NocturnePreloader";
+import { NocturneCompanion } from "./nocturne/NocturneCompanion";
 
 function ExperienceShell({ children }: { children: React.ReactNode }) {
   const { afterHoursMode, isPlaying } = useAudioEngine();
@@ -20,6 +22,9 @@ function ExperienceShell({ children }: { children: React.ReactNode }) {
         aria-hidden="true"
       />
 
+      {/* Act 1: Photoreal Nocturne Studio Preloader */}
+      <NocturnePreloader />
+
       {/* Persistent Editorial Navigation */}
       <Navigation />
 
@@ -28,6 +33,9 @@ function ExperienceShell({ children }: { children: React.ReactNode }) {
 
       {/* Shared Editorial Footer */}
       <Footer />
+
+      {/* Act 2: Subtle On-Page Photoreal Nocturne Guardian */}
+      <NocturneCompanion />
 
       {/* Persistent Studio Console Audio Player */}
       <AudioPlayerDock />

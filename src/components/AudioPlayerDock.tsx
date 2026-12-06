@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import {
+  Cat,
   Pause,
   Play,
   SkipBack,
@@ -9,7 +10,7 @@ import {
   Volume2,
   VolumeX,
 } from "lucide-react";
-import { useAudioEngine } from "@/context/AudioContext";
+import { CatCompanionMode, useAudioEngine } from "@/context/AudioContext";
 
 function formatSeconds(sec: number) {
   if (!Number.isFinite(sec) || sec <= 0) return "0:00";
@@ -33,8 +34,16 @@ export function AudioPlayerDock() {
     seek,
     setVolume,
     toggleMute,
+    catMode,
+    setCatMode,
     audioMetricsRef,
   } = useAudioEngine();
+
+  const cycleCatMode = () => {
+    const order: CatCompanionMode[] = ["perched", "prowl", "hidden"];
+    const next = order[(order.indexOf(catMode) + 1) % order.length];
+    setCatMode(next);
+  };
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -171,17 +180,17 @@ export function AudioPlayerDock() {
           </div>
         </div>
 
-        {/* RIGHT: Live Crimson Visualizer + Volume */}
-        <div className="hidden md:flex items-center justify-end gap-5 w-[32%]">
+        {/* RIGHT: Live Crimson Visualizer + Volume + Nocturne Mode */}
+        <div className="flex items-center justify-end gap-3 sm:gap-4 md:w-[34%]">
           <canvas
             ref={canvasRef}
-            width={116}
+            width={108}
             height={26}
             aria-label="Live audio frequency spectrum"
-            className="shrink-0"
+            className="hidden lg:block shrink-0"
           />
 
-          <div className="flex items-center gap-2">
+          <div className="hidden md:flex items-center gap-2">
             <button
               type="button"
               onClick={toggleMute}
@@ -205,6 +214,36 @@ export function AudioPlayerDock() {
               className="studio-range w-16"
             />
           </div>
+
+          <button
+            id="player-cat-mode-btn"
+            type="button"
+            onClick={cycleCatMode}
+            title="Cycle Nocturne companion mode: Perch, Prowl, or Hide"
+            aria-label={`Nocturne companion mode: ${catMode}. Click to change.`}
+            className={`inline-flex h-9 items-center gap-1.5 border px-2.5 font-mono text-[9px] tracking-[0.18em] uppercase transition-colors cursor-pointer touch-manipulation ${
+              catMode === "hidden"
+                ? "border-[#f5f4f0]/12 text-[#5d5b57] hover:border-[#f5f4f0]/30 hover:text-[#9d9b95]"
+                : "border-[#f5f4f0]/20 text-[#f5f4f0]/85 hover:border-[#e10600]"
+            }`}
+          >
+            <Cat
+              className={`h-3.5 w-3.5 ${
+                catMode === "hidden"
+                  ? "text-[#5d5b57]"
+                  : isPlaying
+                  ? "text-[#e10600]"
+                  : "text-[#f5a623]"
+              }`}
+            />
+            <span className="hidden sm:inline">
+              {catMode === "perched"
+                ? "Perch"
+                : catMode === "prowl"
+                ? "Prowl"
+                : "Off"}
+            </span>
+          </button>
         </div>
       </div>
     </aside>

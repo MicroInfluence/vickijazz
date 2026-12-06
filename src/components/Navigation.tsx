@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Menu, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowUpRight, Menu, RotateCcw, Volume2, VolumeX, X } from "lucide-react";
 import { ARTIST_PROFILE } from "@/data/vickyjazz";
 import { useAudioEngine } from "@/context/AudioContext";
 
@@ -17,9 +18,15 @@ const NAV_LINKS = [
 
 export function Navigation() {
   const pathname = usePathname();
-  const { isPlaying, isMuted, toggleMute, togglePlay } = useAudioEngine();
+  const { isPlaying, isMuted, toggleMute, togglePlay, replayIntro } = useAudioEngine();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    const id = window.requestAnimationFrame(() => setMounted(true));
+    return () => window.cancelAnimationFrame(id);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
@@ -95,7 +102,18 @@ export function Navigation() {
           </nav>
 
           {/* Right Studio Utility Controls */}
-          <div className="flex items-center gap-2.5 sm:gap-4">
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <button
+              id="nav-replay-intro-btn"
+              type="button"
+              onClick={replayIntro}
+              title="Replay Nocturne Studio Intro"
+              className="hidden lg:inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.2em] text-[#9d9b95] uppercase transition-colors hover:text-[#f5f4f0] cursor-pointer"
+            >
+              <RotateCcw className="h-3 w-3" />
+              <span>Intro</span>
+            </button>
+
             <button
               id="nav-audio-toggle-btn"
               type="button"
@@ -116,7 +134,7 @@ export function Navigation() {
               )}
             </button>
 
-            {/* Mobile Hamburger Button (44px touch target, Android-safe) */}
+            {/* Mobile Hamburger Button (44px touch target, iOS & Android safe) */}
             <button
               id="nav-mobile-menu-btn"
               type="button"
@@ -124,7 +142,7 @@ export function Navigation() {
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={mobileOpen ? "Close Menu" : "Open Menu"}
-              className="inline-flex md:hidden h-11 w-11 items-center justify-center border border-[#f5f4f0]/20 bg-[#050505]/70 text-[#f5f4f0] active:border-[#e10600] active:bg-[#e10600] touch-manipulation select-none cursor-pointer"
+              className="relative z-10 inline-flex md:hidden h-11 w-11 items-center justify-center border border-[#f5f4f0]/25 bg-[#050505]/85 text-[#f5f4f0] active:border-[#e10600] active:bg-[#e10600] touch-manipulation select-none cursor-pointer"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -132,16 +150,18 @@ export function Navigation() {
         </div>
       </header>
 
-      {/* Mobile Fullscreen Editorial Drawer (above film grain & audio dock) */}
-      {mobileOpen && (
-        <div
-          id="mobile-nav-drawer"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile navigation menu"
-          data-lenis-prevent
-          className="fixed inset-0 z-[70] flex flex-col justify-between bg-[#050505] px-6 pb-10 pt-5 md:hidden overflow-y-auto overscroll-contain"
-        >
+      {/* Mobile Fullscreen Editorial Drawer (portaled to body at z-100 for iOS Safari) */}
+      {mounted &&
+        mobileOpen &&
+        createPortal(
+          <div
+            id="mobile-nav-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation menu"
+            data-lenis-prevent
+            className="fixed inset-0 z-[100] h-[100dvh] w-full flex flex-col justify-between bg-[#050505] px-6 pb-10 pt-5 md:hidden overflow-y-auto overscroll-contain"
+          >
           <div>
             {/* Drawer Top Bar */}
             <div className="flex items-center justify-between pb-6 border-b border-[#f5f4f0]/10">
@@ -215,6 +235,18 @@ export function Navigation() {
 
           {/* Drawer Footer Socials & Management */}
           <div className="mt-10 space-y-5 border-t border-[#f5f4f0]/10 pt-6">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                replayIntro();
+              }}
+              className="inline-flex min-h-[44px] items-center gap-2 border border-[#f5f4f0]/20 px-4 py-2 font-mono text-[10px] tracking-[0.2em] text-[#f5f4f0]/90 uppercase active:border-[#e10600] touch-manipulation cursor-pointer"
+            >
+              <RotateCcw className="h-3.5 w-3.5 text-[#e10600]" />
+              <span>Replay Nocturne Intro</span>
+            </button>
+
             <p className="font-mono text-[10px] tracking-[0.24em] text-[#5d5b57] uppercase">
               STREAM &amp; FOLLOW · {ARTIST_PROFILE.management}
             </p>
@@ -234,8 +266,9 @@ export function Navigation() {
               ))}
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
     </>
   );
 }

@@ -68,8 +68,8 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
   const [volume, setVolumeState] = useState(0.78);
   const [isMuted, setIsMuted] = useState(false);
   const [afterHoursMode, setAfterHoursMode] = useState(false);
-  const [catMode, setCatMode] = useState<CatCompanionMode>("hidden");
-  const [introComplete, setIntroComplete] = useState(true);
+  const [catMode, setCatMode] = useState<CatCompanionMode>("perched");
+  const [introComplete, setIntroComplete] = useState(false);
 
   const audioElRef = useRef<HTMLAudioElement | null>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
