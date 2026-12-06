@@ -34,6 +34,13 @@ export interface Album {
   tracks: Track[];
 }
 
+export interface TicketTier {
+  name: string;
+  price: string;
+  amount: number;
+  note?: string;
+}
+
 export interface TourDate {
   id: string;
   title: string;
@@ -42,11 +49,14 @@ export interface TourDate {
   city: string;
   country: string;
   venue: string;
+  redCarpetTime?: string;
+  mainEventTime?: string;
   billing: string;
   presenter?: string;
   inquiriesPhone?: string;
   poster?: string;
   ticketUrl?: string;
+  ticketTiers?: TicketTier[];
   status: "TICKETS" | "FEW LEFT" | "SOLD OUT" | "RSVP";
 }
 
@@ -374,12 +384,19 @@ export const TOUR_DATES: TourDate[] = [
     monthYear: "DEC 2026",
     city: "Bayelsa",
     country: "NG",
-    venue: "Obele Street, Yenagoa, Bayelsa",
+    venue: "Cherryl Lounge, Nikton Road, Kpansia, Yenagoa, Bayelsa State",
+    redCarpetTime: "5:30 PM",
+    mainEventTime: "6:00 PM",
     billing: "Headline Live Concert · Full Live Band & Special Guests",
     presenter: "Packaged by No Stress Ent. × Inimex Ent.",
     inquiriesPhone: "+234 803 0834 373",
     poster: "/images/event-vickijazz-live-2.jpg",
     ticketUrl: "https://nostressentertainment.com/events/vickijazz-live-2",
+    ticketTiers: [
+      { name: "Regular", price: "₦5,000", amount: 5000, note: "Standard Entry" },
+      { name: "VIP", price: "₦20,000", amount: 20000, note: "VIP Access" },
+      { name: "Table for 4", price: "₦100,000", amount: 100000, note: "Reserved Table" },
+    ],
     status: "TICKETS",
   },
 ];

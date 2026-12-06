@@ -21,7 +21,7 @@ const CHAPTERS = [
     title: "Live Tour",
     subtitle: "VickiJazz Live 2.0",
     description:
-      "Headline live concert on Dec 23, 2026 at Obele Street, Bayelsa (No Stress Ent. × Inimex Ent.). More dates coming soon.",
+      "Headline live concert on Dec 23, 2026 at Cherryl Lounge, Nikton Road, Kpansia, Yenagoa (Regular ₦5k · VIP ₦20k · Table for 4 ₦100k).",
     href: "/tour",
     image: "/images/event-vickijazz-live-2.jpg",
     meta: `NEXT · ${TOUR_DATES[0].date} ${TOUR_DATES[0].monthYear} · ${TOUR_DATES[0].city.toUpperCase()}`,

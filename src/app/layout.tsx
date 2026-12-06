@@ -120,6 +120,7 @@ const jsonLd = {
           {
             "@type": "MusicEvent",
             name: upcomingEvent.title,
+            doorTime: "2026-12-23T17:30:00+01:00",
             startDate: "2026-12-23T18:00:00+01:00",
             eventStatus: "https://schema.org/EventScheduled",
             eventAttendanceMode:
@@ -127,12 +128,12 @@ const jsonLd = {
             image: `${SITE_URL}${upcomingEvent.poster || "/opengraph-image"}`,
             location: {
               "@type": "Place",
-              name: upcomingEvent.venue,
+              name: "Cherryl Lounge",
               address: {
                 "@type": "PostalAddress",
-                streetAddress: "Obele Street",
+                streetAddress: "Nikton Road, Kpansia",
                 addressLocality: "Yenagoa",
-                addressRegion: "Bayelsa",
+                addressRegion: "Bayelsa State",
                 addressCountry: "NG",
               },
             },
@@ -148,11 +149,20 @@ const jsonLd = {
             ...(upcomingEvent.ticketUrl
               ? {
                   url: upcomingEvent.ticketUrl,
-                  offers: {
-                    "@type": "Offer",
-                    url: upcomingEvent.ticketUrl,
-                    availability: "https://schema.org/InStock",
-                  },
+                  offers: upcomingEvent.ticketTiers
+                    ? upcomingEvent.ticketTiers.map((tier) => ({
+                        "@type": "Offer",
+                        name: tier.name,
+                        price: tier.amount,
+                        priceCurrency: "NGN",
+                        url: upcomingEvent.ticketUrl,
+                        availability: "https://schema.org/InStock",
+                      }))
+                    : {
+                        "@type": "Offer",
+                        url: upcomingEvent.ticketUrl,
+                        availability: "https://schema.org/InStock",
+                      },
                 }
               : {}),
           },

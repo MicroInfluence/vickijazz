@@ -91,9 +91,9 @@ export function TourSection() {
 
                 <p className="mt-5 text-sm sm:text-base leading-relaxed text-[#9d9b95] font-light">
                   VickiJazz returns to Bayelsa on December 23, 2026 for an electric
-                  live headline experience at Obele Street, featuring live band
-                  instrumentation, fan-favorite catalog cuts, and surprise guest
-                  appearances.
+                  live headline experience at Cherryl Lounge, Nikton Road, Kpansia,
+                  Yenagoa, featuring live band instrumentation, fan-favorite catalog
+                  cuts, and surprise guest appearances.
                 </p>
 
                 {/* Structured Metadata Rows */}
@@ -101,7 +101,7 @@ export function TourSection() {
                   <div>
                     <dt className="flex items-center gap-2 font-mono text-[10px] tracking-[0.22em] text-[#5d5b57] uppercase">
                       <MapPin className="h-3 w-3 text-[#e10600]" />
-                      <span>Venue &amp; Street</span>
+                      <span>Venue &amp; Location</span>
                     </dt>
                     <dd className="mt-1.5 text-sm sm:text-base text-[#f5f4f0]">
                       {featuredEvent.venue}
@@ -111,11 +111,36 @@ export function TourSection() {
                   <div>
                     <dt className="flex items-center gap-2 font-mono text-[10px] tracking-[0.22em] text-[#5d5b57] uppercase">
                       <Clock className="h-3 w-3 text-[#e10600]" />
-                      <span>Date</span>
+                      <span>Date &amp; Timing</span>
                     </dt>
                     <dd className="mt-1.5 text-sm sm:text-base text-[#f5f4f0]">
                       Wednesday, 23 December 2026
                     </dd>
+                    {(featuredEvent.redCarpetTime || featuredEvent.mainEventTime) && (
+                      <dd className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] tracking-[0.14em] text-[#9d9b95] uppercase">
+                        {featuredEvent.redCarpetTime && (
+                          <span>
+                            Red Carpet:{" "}
+                            <strong className="font-medium text-[#f5f4f0]">
+                              {featuredEvent.redCarpetTime}
+                            </strong>
+                          </span>
+                        )}
+                        {featuredEvent.redCarpetTime && featuredEvent.mainEventTime && (
+                          <span className="text-[#e10600]" aria-hidden="true">
+                            ·
+                          </span>
+                        )}
+                        {featuredEvent.mainEventTime && (
+                          <span>
+                            Main Event:{" "}
+                            <strong className="font-medium text-[#f5f4f0]">
+                              {featuredEvent.mainEventTime}
+                            </strong>
+                          </span>
+                        )}
+                      </dd>
+                    )}
                   </div>
 
                   {featuredEvent.inquiriesPhone && (
@@ -135,6 +160,41 @@ export function TourSection() {
                     </div>
                   )}
                 </dl>
+
+                {/* Official Ticket Tiers */}
+                {featuredEvent.ticketTiers && featuredEvent.ticketTiers.length > 0 && (
+                  <div className="mt-7 border-t border-[#f5f4f0]/10 pt-6">
+                    <p className="font-mono text-[10px] tracking-[0.22em] text-[#5d5b57] uppercase mb-3">
+                      Ticket Tiers · Official Pricing
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      {featuredEvent.ticketTiers.map((tier) => (
+                        <a
+                          key={tier.name}
+                          href={featuredEvent.ticketUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group border border-[#f5f4f0]/12 bg-[#050505] p-4 transition-colors hover:border-[#e10600] touch-manipulation"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-mono text-[10px] tracking-[0.2em] text-[#9d9b95] uppercase group-hover:text-[#f5f4f0]">
+                              {tier.name}
+                            </span>
+                            <ArrowUpRight className="h-3 w-3 text-[#e10600] opacity-70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
+                          </div>
+                          <p className="mt-2 font-editorial text-2xl sm:text-3xl font-medium text-[#f5f4f0] tracking-[-0.02em]">
+                            {tier.price}
+                          </p>
+                          {tier.note && (
+                            <p className="mt-1 font-mono text-[9px] tracking-[0.18em] text-[#5d5b57] uppercase">
+                              {tier.note}
+                            </p>
+                          )}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Event Primary Actions */}
