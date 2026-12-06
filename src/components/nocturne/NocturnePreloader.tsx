@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Volume2, VolumeX } from "lucide-react";
 import { useAudioEngine } from "@/context/AudioContext";
@@ -10,8 +10,6 @@ export function NocturnePreloader() {
   const { introComplete, completeIntro, audioMetricsRef } = useAudioEngine();
   const [progress, setProgress] = useState(0);
   const [hoveredSound, setHoveredSound] = useState(false);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
-  const pointerRef = useRef({ x: 0, y: 0 });
 
   const ready = progress >= 100;
 
@@ -34,20 +32,6 @@ export function NocturnePreloader() {
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [introComplete]);
-
-  // Global pointer tracking for Nocturne head parallax + subtle 3D stage tilt
-  useEffect(() => {
-    if (introComplete) return;
-    const onMove = (e: MouseEvent) => {
-      const nx = (e.clientX / window.innerWidth) * 2 - 1;
-      const ny = -((e.clientY / window.innerHeight) * 2 - 1);
-      pointerRef.current.x = nx;
-      pointerRef.current.y = ny;
-      setTilt({ rx: ny * 3.2, ry: nx * 4.5 });
-    };
-    window.addEventListener("mousemove", onMove, { passive: true });
-    return () => window.removeEventListener("mousemove", onMove);
   }, [introComplete]);
 
   // Escape key dismisses preloader cleanly
@@ -116,18 +100,11 @@ export function NocturnePreloader() {
             />
           </div>
 
-          {/* Centerpiece: Photoreal WebGL Nocturne Stage */}
+          {/* Centerpiece: Static Seated Photoreal Nocturne */}
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center pb-14 sm:pb-10">
-            <div
-              className="relative h-[44vh] w-[44vh] max-h-[430px] max-w-[430px] min-h-[240px] min-w-[240px] transition-transform duration-300 ease-out"
-              style={{
-                perspective: "900px",
-                transform: `scale(${0.92 + revealFactor * 0.08}) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-              }}
-            >
+            <div className="relative h-[44vh] w-[44vh] max-h-[430px] max-w-[430px] min-h-[240px] min-w-[240px]">
               <NocturneCanvas
                 audioMetricsRef={audioMetricsRef}
-                pointerRef={pointerRef}
                 afterHoursMode={hoveredSound}
                 previewCrimson={hoveredSound}
                 revealProgress={revealFactor}

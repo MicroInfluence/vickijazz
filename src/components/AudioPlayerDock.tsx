@@ -10,7 +10,7 @@ import {
   Volume2,
   VolumeX,
 } from "lucide-react";
-import { CatCompanionMode, useAudioEngine } from "@/context/AudioContext";
+import { useAudioEngine } from "@/context/AudioContext";
 
 function formatSeconds(sec: number) {
   if (!Number.isFinite(sec) || sec <= 0) return "0:00";
@@ -39,10 +39,8 @@ export function AudioPlayerDock() {
     audioMetricsRef,
   } = useAudioEngine();
 
-  const cycleCatMode = () => {
-    const order: CatCompanionMode[] = ["perched", "prowl", "hidden"];
-    const next = order[(order.indexOf(catMode) + 1) % order.length];
-    setCatMode(next);
+  const toggleCatMode = () => {
+    setCatMode(catMode === "hidden" ? "perched" : "hidden");
   };
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -218,9 +216,9 @@ export function AudioPlayerDock() {
           <button
             id="player-cat-mode-btn"
             type="button"
-            onClick={cycleCatMode}
-            title="Cycle Nocturne companion mode: Perch, Prowl, or Hide"
-            aria-label={`Nocturne companion mode: ${catMode}. Click to change.`}
+            onClick={toggleCatMode}
+            title={catMode === "hidden" ? "Show Nocturne" : "Hide Nocturne"}
+            aria-label={catMode === "hidden" ? "Show Nocturne" : "Hide Nocturne"}
             className={`inline-flex h-9 items-center gap-1.5 border px-2.5 font-mono text-[9px] tracking-[0.18em] uppercase transition-colors cursor-pointer touch-manipulation ${
               catMode === "hidden"
                 ? "border-[#f5f4f0]/12 text-[#5d5b57] hover:border-[#f5f4f0]/30 hover:text-[#9d9b95]"
@@ -237,11 +235,7 @@ export function AudioPlayerDock() {
               }`}
             />
             <span className="hidden sm:inline">
-              {catMode === "perched"
-                ? "Perch"
-                : catMode === "prowl"
-                ? "Prowl"
-                : "Off"}
+              {catMode === "hidden" ? "Off" : "Cat"}
             </span>
           </button>
         </div>

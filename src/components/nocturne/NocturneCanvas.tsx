@@ -5,11 +5,9 @@ import type { AudioMetrics } from "@/context/AudioContext";
 
 export interface NocturneCanvasProps {
   audioMetricsRef: React.MutableRefObject<AudioMetrics>;
-  pointerRef: React.MutableRefObject<{ x: number; y: number }>;
   afterHoursMode?: boolean;
   previewCrimson?: boolean;
   revealProgress?: number; // 0..1 emergence from darkness
-  flipX?: boolean;
   interactiveFlash?: number; // increment to trigger instant crimson blink flash
   className?: string;
 }
@@ -23,8 +21,8 @@ void main() {
 }
 `;
 
-// Photoreal 2.5D Black American Shorthair shader
-// Exact measured eye UVs from public/images/nocturne-cutout.png (538x538)
+// Photoreal static/perched Black American Shorthair shader
+// Preserves the exact photographed pupils & catchlights while tinting irises golden -> crimson #E10600
 const FRAGMENT_SHADER = `
 precision highp float;
 
@@ -32,143 +30,86 @@ varying vec2 vUv;
 
 uniform sampler2D uTexture;
 uniform float uTime;
-uniform vec2 uPointer;
 uniform float uBass;
 uniform float uEnergy;
 uniform float uCrimsonMix;
 uniform float uBlink;
 uniform float uReveal;
-uniform float uFlipX;
 uniform float uAfterHours;
 
-const vec2 LEFT_EYE = vec2(0.5967, 0.1701);
-const vec2 LEFT_RAD = vec2(0.0235, 0.0195);
-const vec2 RIGHT_EYE = vec2(0.7072, 0.1664);
+const vec2 LEFT_EYE  = vec2(0.5985, 0.1701);
+const vec2 LEFT_RAD  = vec2(0.0235, 0.0195);
+const vec2 RIGHT_EYE = vec2(0.7091, 0.1673);
 const vec2 RIGHT_RAD = vec2(0.0245, 0.0195);
 
 float ellipseDist(vec2 p, vec2 c, vec2 r) {
-  vec2 d = (p - c) / r;
-  return length(d);
+  return length((p - c) / r);
 }
 
 void main() {
   vec2 uv = vUv;
-  if (uFlipX > 0.5) {
-    uv.x = 1.0 - uv.x;
-  }
 
-  // Soft 2.5D depth profile: head/muzzle closest, chest mid, rear flank/tail back
-  float headZone = exp(-dot((uv - vec2(0.64, 0.18)) / vec2(0.24, 0.20), (uv - vec2(0.64, 0.18)) / vec2(0.24, 0.20)));
-  float chestZone = exp(-dot((uv - vec2(0.60, 0.52)) / vec2(0.26, 0.30), (uv - vec2(0.60, 0.52)) / vec2(0.26, 0.30)));
-  float depth = clamp(0.18 + chestZone * 0.45 + headZone * 0.58, 0.0, 1.0);
+  // Cat stays solidly static/perched with only subtle nocturnal chest breathing
+  float chestZone = exp(-dot((uv - vec2(0.57, 0.54)) / vec2(0.24, 0.26), (uv - vec2(0.57, 0.54)) / vec2(0.24, 0.26)));
+  float breathWave = sin(uTime * 1.45) * 0.0028 * (1.0 + uEnergy * 0.35);
+  vec2 sampleUv = uv - (uv - vec2(0.57, 0.54)) * chestZone * breathWave;
 
-  // Subtle nocturnal chest breathing (inhale/exhale)
-  float breathWave = sin(uTime * 1.48) * 0.0055 * (1.0 + uEnergy * 0.45);
-  vec2 fromChest = uv - vec2(0.57, 0.52);
-  uv -= fromChest * chestZone * breathWave;
-
-  // Subtle feline ear micro-twitch every ~6.5s
-  float twitchCycle = mod(uTime, 6.8);
-  float twitchPulse = smoothstep(5.95, 6.08, twitchCycle) * (1.0 - smoothstep(6.08, 6.32, twitchCycle));
-  float rightEarZone = exp(-dot((uv - vec2(0.76, 0.055)) / vec2(0.075, 0.065), (uv - vec2(0.76, 0.055)) / vec2(0.075, 0.065)));
-  uv.x += rightEarZone * twitchPulse * 0.0065;
-  uv.y += rightEarZone * twitchPulse * 0.003;
-
-  // Subtle tail-tip sway in lower-left quadrant
-  float tailZone = smoothstep(0.46, 0.18, uv.x) * smoothstep(0.66, 0.88, uv.y);
-  float tailSway = sin(uTime * 1.15 + uEnergy * 1.6) * 0.0065;
-  uv.x += tailZone * tailSway;
-  uv.y += tailZone * cos(uTime * 1.15) * 0.0025;
-
-  // Smooth 2.5D head-tracking parallax following pointer
-  vec2 ptr = uPointer;
-  if (uFlipX > 0.5) ptr.x = -ptr.x;
-  vec2 parallax = vec2(-ptr.x, ptr.y) * depth * 0.015;
-  vec2 sampleUv = uv + parallax;
-
-  if (sampleUv.x < 0.0 || sampleUv.x > 1.0 || sampleUv.y < 0.0 || sampleUv.y > 1.0) {
-    gl_FragColor = vec4(0.0);
-    return;
-  }
-
-  // Ocular iris/pupil micro-tracking inside eye sockets
-  float dLeftBase = ellipseDist(sampleUv, LEFT_EYE, LEFT_RAD * 1.15);
-  float dRightBase = ellipseDist(sampleUv, RIGHT_EYE, RIGHT_RAD * 1.15);
-  float inEyeSocket = max(1.0 - smoothstep(0.65, 1.05, dLeftBase), 1.0 - smoothstep(0.65, 1.05, dRightBase));
-  vec2 eyeTrackShift = vec2(-ptr.x, ptr.y) * 0.0024 * inEyeSocket;
-
-  vec4 tex = texture2D(uTexture, sampleUv + eyeTrackShift);
+  vec4 tex = texture2D(uTexture, sampleUv);
   float alpha = tex.a;
 
   if (alpha < 0.01) {
-    // Still allow ultra-soft external crimson eye bloom very near the eyes if needed
     gl_FragColor = vec4(0.0);
     return;
   }
 
   vec3 col = tex.rgb;
-
-  // Subtle obsidian studio contrast polish on black fur
   col = pow(max(col, vec3(0.0001)), vec3(1.04)) * 1.06;
 
-  // Silhouette edge detection for alabaster key rim + audio-reactive crimson rim
+  // Silhouette edge rim light: cool alabaster key + audio-reactive surgical crimson rim
   vec2 px = vec2(1.0 / 538.0);
-  float aLeft = texture2D(uTexture, sampleUv + vec2(-px.x * 2.5, -px.y * 1.5)).a;
-  float aRight = texture2D(uTexture, sampleUv + vec2(px.x * 2.8, -px.y * 1.2)).a;
-  float aTop = texture2D(uTexture, sampleUv + vec2(0.0, -px.y * 2.5)).a;
+  float aLeft  = texture2D(uTexture, sampleUv + vec2(-px.x * 2.5, -px.y * 1.4)).a;
+  float aRight = texture2D(uTexture, sampleUv + vec2( px.x * 2.8, -px.y * 1.2)).a;
+  float aTop   = texture2D(uTexture, sampleUv + vec2(0.0, -px.y * 2.5)).a;
 
-  float leftRim = clamp(alpha - aLeft, 0.0, 1.0);
-  float topRim = clamp(alpha - aTop, 0.0, 1.0);
+  float leftRim  = clamp(alpha - aLeft, 0.0, 1.0);
+  float topRim   = clamp(alpha - aTop, 0.0, 1.0);
   float rightRim = clamp(alpha - aRight, 0.0, 1.0);
 
-  // Cool studio alabaster contour light on top/left edge
   col += vec3(0.88, 0.90, 0.96) * (leftRim * 0.22 + topRim * 0.24) * uReveal;
 
-  // Surgical crimson rim accent on right edge (intensifies with bass & After-Hours)
   float rimCrimsonPower = 0.14 + uAfterHours * 0.34 + uCrimsonMix * 0.42 + uBass * 0.55;
   col += vec3(0.882, 0.024, 0.0) * rightRim * rimCrimsonPower * uReveal;
 
-  // Subtle crimson ambient bounce on upper coat when After-Hours or music active
-  col += vec3(0.882, 0.024, 0.0) * (uAfterHours * 0.025 + uBass * 0.035) * headZone;
-
-  // ---- EXACT EYE IRIS TRANSFORMATION (Golden-Amber -> Surgical Crimson #E10600) ----
+  // ---- REAL EYE IRIS TINT (Preserves exact bold photographed slit pupils & catchlights) ----
   float dL = ellipseDist(sampleUv, LEFT_EYE, LEFT_RAD);
   float dR = ellipseDist(sampleUv, RIGHT_EYE, RIGHT_RAD);
-  float eyeZoneL = 1.0 - smoothstep(0.72, 1.08, dL);
-  float eyeZoneR = 1.0 - smoothstep(0.72, 1.08, dR);
-  float eyeMask = max(eyeZoneL, eyeZoneR);
+  float eyeMask = max(1.0 - smoothstep(0.72, 1.08, dL), 1.0 - smoothstep(0.72, 1.08, dR));
 
-  // Isolate golden-amber iris pixels while preserving jet-black slit pupil & white specular dot
-  float warmRB = col.r - col.b;
-  float warmGB = col.g - col.b;
-  float irisChroma = smoothstep(0.09, 0.26, warmRB) * smoothstep(0.04, 0.18, warmGB);
+  // Isolate golden-amber iris pixels only; jet-black slit pupils & white specular dots stay untouched
+  float irisChroma = smoothstep(0.09, 0.26, col.r - col.b) * smoothstep(0.04, 0.18, col.g - col.b);
   float irisMask = eyeMask * irisChroma;
 
   if (irisMask > 0.001) {
     float lum = dot(col, vec3(0.35, 0.52, 0.13));
 
-    // Luminous golden-amber at rest (boosts clarity in dark UI)
+    // Luminous golden-amber at rest
     vec3 goldenIris = vec3(1.0, 0.67, 0.13) * (0.95 + lum * 0.72);
 
-    // Molten surgical crimson #E10600 with scarlet hot core on heavy bass
+    // Molten surgical crimson #E10600 synced to audio bass / After-Hours
     float bassPulse = 1.0 + uBass * 0.85 + sin(uTime * 4.2) * 0.06 * uCrimsonMix;
     vec3 crimsonIris = vec3(0.95, 0.055, 0.012) * (1.05 + lum * 0.95) * bassPulse;
     crimsonIris += vec3(1.0, 0.22, 0.08) * smoothstep(0.42, 0.78, lum) * (0.28 + uBass * 0.45);
 
-    vec3 targetIris = mix(goldenIris, crimsonIris, clamp(uCrimsonMix, 0.0, 1.0));
-    col = mix(col, targetIris, irisMask);
+    col = mix(col, mix(goldenIris, crimsonIris, clamp(uCrimsonMix, 0.0, 1.0)), irisMask);
   }
 
-  // Soft ocular tapetum glow halo around eyes when music or crimson mode active
-  float glowL = exp(-dL * dL * 1.45);
-  float glowR = exp(-dR * dR * 1.45);
-  float eyeGlow = (glowL + glowR) * (1.0 - uBlink * 0.92);
+  // Soft ocular tapetum halo around both eyes
+  float eyeGlow = (exp(-dL * dL * 1.45) + exp(-dR * dR * 1.45)) * (1.0 - uBlink * 0.92);
   vec3 glowColor = mix(vec3(0.96, 0.65, 0.14), vec3(0.882, 0.024, 0.0), clamp(uCrimsonMix, 0.0, 1.0));
-  col += glowColor * eyeGlow * (0.08 + uCrimsonMix * 0.18 + uBass * 0.26) * uReveal;
+  col += glowColor * eyeGlow * (0.07 + uCrimsonMix * 0.18 + uBass * 0.26) * uReveal;
 
-  // ---- REALISTIC FELINE EYELID BLINK ----
+  // ---- NATURAL FELINE EYELID BLINK ----
   if (uBlink > 0.005) {
-    // Upper eyelid descends 75%, lower lid rises 25% to meet in a natural almond crease
     float lidL = 0.0;
     if (dL < 1.25) {
       float relY = (sampleUv.y - LEFT_EYE.y) / LEFT_RAD.y;
@@ -184,18 +125,16 @@ void main() {
       lidR = max(upperClose, lowerClose) * (1.0 - smoothstep(0.82, 1.18, dR));
     }
     float lidMask = clamp(max(lidL, lidR), 0.0, 1.0);
-    // Obsidian velvet eyelid with subtle fine crease
     vec3 furLid = vec3(0.068, 0.068, 0.078) * (0.85 + 0.25 * uReveal);
     col = mix(col, furLid, lidMask);
   }
 
-  // Reveal emergence curve (eyes glimmer slightly ahead of fur!)
+  // Reveal emergence (eyes awaken slightly ahead of fur)
   float furReveal = smoothstep(0.0, 1.0, uReveal);
   float eyeEarlyReveal = clamp(uReveal * 1.85 + 0.15, 0.0, 1.0);
-  float finalBrightness = mix(furReveal, eyeEarlyReveal, clamp(eyeMask * 0.85, 0.0, 1.0));
-  col *= finalBrightness;
+  col *= mix(furReveal, eyeEarlyReveal, clamp(eyeMask * 0.85, 0.0, 1.0));
 
-  // Softly fade bottom 1.2% contact edge so paws seat seamlessly onto dark console
+  // Seamless paw seating at bottom edge
   float bottomSeat = smoothstep(1.0, 0.988, uv.y);
   alpha *= mix(0.92, 1.0, bottomSeat);
 
@@ -217,33 +156,27 @@ function compileShader(gl: WebGLRenderingContext, type: number, source: string) 
 
 export function NocturneCanvas({
   audioMetricsRef,
-  pointerRef,
   afterHoursMode = false,
   previewCrimson = false,
   revealProgress = 1,
-  flipX = false,
   interactiveFlash = 0,
   className = "",
 }: NocturneCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [fallbackMode, setFallbackMode] = useState(false);
 
-  // Live reactive props kept in refs so RAF loop never restarts
   const propsRef = useRef({
     afterHoursMode,
     previewCrimson,
     revealProgress,
-    flipX,
   });
 
   useEffect(() => {
     propsRef.current.afterHoursMode = afterHoursMode;
     propsRef.current.previewCrimson = previewCrimson;
     propsRef.current.revealProgress = revealProgress;
-    propsRef.current.flipX = flipX;
-  }, [afterHoursMode, previewCrimson, revealProgress, flipX]);
+  }, [afterHoursMode, previewCrimson, revealProgress]);
 
-  // Instant blink + crimson flash state when clicked
   const flashTimerRef = useRef(0);
   useEffect(() => {
     if (interactiveFlash > 0) {
@@ -304,13 +237,11 @@ export function NocturneCanvas({
 
     const uTexture = gl.getUniformLocation(program, "uTexture");
     const uTime = gl.getUniformLocation(program, "uTime");
-    const uPointer = gl.getUniformLocation(program, "uPointer");
     const uBass = gl.getUniformLocation(program, "uBass");
     const uEnergy = gl.getUniformLocation(program, "uEnergy");
     const uCrimsonMix = gl.getUniformLocation(program, "uCrimsonMix");
     const uBlink = gl.getUniformLocation(program, "uBlink");
     const uReveal = gl.getUniformLocation(program, "uReveal");
-    const uFlipX = gl.getUniformLocation(program, "uFlipX");
     const uAfterHours = gl.getUniformLocation(program, "uAfterHours");
 
     const texture = gl.createTexture();
@@ -320,7 +251,6 @@ export function NocturneCanvas({
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    // Transparent 1x1 placeholder until image arrives
     gl.texImage2D(
       gl.TEXTURE_2D,
       0,
@@ -365,14 +295,11 @@ export function NocturneCanvas({
     const ro = new ResizeObserver(syncSize);
     ro.observe(canvas);
 
-    // Smooth interpolated state
-    const smoothPtr = { x: 0, y: 0 };
     let smoothCrimson = 0;
     let smoothAfterHours = 0;
     let smoothReveal = propsRef.current.revealProgress;
 
-    // Natural feline blink scheduler
-    let nextBlinkAt = 2.6 + Math.random() * 2.4;
+    let nextBlinkAt = 2.8 + Math.random() * 2.5;
     let blinkProgress = 0;
     let blinking = false;
 
@@ -390,20 +317,21 @@ export function NocturneCanvas({
         const metrics = audioMetricsRef.current;
         const p = propsRef.current;
 
-        // Smooth pointer tracking
-        smoothPtr.x += (pointerRef.current.x - smoothPtr.x) * Math.min(1, dt * 6.5);
-        smoothPtr.y += (pointerRef.current.y - smoothPtr.y) * Math.min(1, dt * 6.5);
-
-        // Click flash decay
         if (flashTimerRef.current > 0) {
           flashTimerRef.current = Math.max(0, flashTimerRef.current - dt * 1.45);
         }
 
-        // Compute target crimson iris mix
-        const audioActive = metrics.isPlaying ? Math.min(1, 0.58 + metrics.bass * 0.72 + metrics.energy * 0.3) : 0;
+        const audioActive = metrics.isPlaying
+          ? Math.min(1, 0.58 + metrics.bass * 0.72 + metrics.energy * 0.3)
+          : 0;
         const previewActive = p.previewCrimson ? 0.92 : 0;
         const afterHoursActive = p.afterHoursMode ? 0.78 : 0;
-        const targetCrimson = Math.max(audioActive, previewActive, afterHoursActive, flashTimerRef.current);
+        const targetCrimson = Math.max(
+          audioActive,
+          previewActive,
+          afterHoursActive,
+          flashTimerRef.current
+        );
         smoothCrimson += (targetCrimson - smoothCrimson) * Math.min(1, dt * 6.0);
 
         const targetAfter = p.afterHoursMode || p.previewCrimson ? 1 : 0;
@@ -411,7 +339,6 @@ export function NocturneCanvas({
 
         smoothReveal += (p.revealProgress - smoothReveal) * Math.min(1, dt * 5.0);
 
-        // Realistic feline blink trigger (also blink cleanly on interactive click)
         if (!blinking && (elapsed >= nextBlinkAt || flashTimerRef.current > 0.88)) {
           blinking = true;
           blinkProgress = 0;
@@ -420,12 +347,11 @@ export function NocturneCanvas({
 
         let blinkVal = 0;
         if (blinking) {
-          blinkProgress += dt * 4.2; // ~240ms crisp feline blink
+          blinkProgress += dt * 4.2;
           if (blinkProgress >= 1) {
             blinking = false;
             blinkVal = 0;
           } else {
-            // Fast close, silky open
             blinkVal =
               blinkProgress < 0.38
                 ? blinkProgress / 0.38
@@ -451,13 +377,11 @@ export function NocturneCanvas({
         gl.bindTexture(gl.TEXTURE_2D, texture);
         gl.uniform1i(uTexture, 0);
         gl.uniform1f(uTime, elapsed);
-        gl.uniform2f(uPointer, smoothPtr.x, smoothPtr.y);
         gl.uniform1f(uBass, effectiveBass);
         gl.uniform1f(uEnergy, effectiveEnergy);
         gl.uniform1f(uCrimsonMix, smoothCrimson);
         gl.uniform1f(uBlink, blinkVal);
         gl.uniform1f(uReveal, smoothReveal);
-        gl.uniform1f(uFlipX, p.flipX ? 1.0 : 0.0);
         gl.uniform1f(uAfterHours, smoothAfterHours);
 
         gl.drawArrays(gl.TRIANGLES, 0, 6);
@@ -478,16 +402,14 @@ export function NocturneCanvas({
       gl.deleteShader(vs);
       gl.deleteShader(fs);
     };
-  }, [audioMetricsRef, pointerRef]);
+  }, [audioMetricsRef]);
 
   if (fallbackMode) {
     return (
       <img
         src="/images/nocturne-cutout.png"
         alt="Nocturne, black American Shorthair studio guardian"
-        className={`h-full w-full object-contain select-none ${
-          flipX ? "-scale-x-100" : ""
-        } ${className}`}
+        className={`h-full w-full object-contain select-none ${className}`}
         draggable={false}
       />
     );

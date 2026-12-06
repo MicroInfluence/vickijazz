@@ -129,7 +129,7 @@ export function StorySection() {
                     Nocturne
                   </p>
                   <p className="mt-1 font-mono text-[10px] tracking-[0.18em] text-[#9d9b95] uppercase">
-                    Audio-Reactive Guardian · {catMode === "hidden" ? "Hidden" : catMode === "prowl" ? "Prowling" : "Perched"}
+                    Audio-Reactive Guardian · {catMode === "hidden" ? "Hidden" : "Perched"}
                   </p>
                 </div>
               </div>
